@@ -4,15 +4,14 @@ A learning project for a student who is new to VEX V5 robot coding. It teaches d
 
 > [!IMPORTANT]
 > **This repo is for learning only. It is not competition code.**
-> The lab and its sample programs were made with a lot of help from AI (Claude) and put together by a parent.
-> The student uses it to learn and practice. His competition code is his own work and is kept somewhere else.
+> The student uses it to learn and practice. 
 
 ## Who did what
 
 | Part | Who |
 |---|---|
 | The robot | Designed and built by the student |
-| This lab, its guides and sample programs | Made with AI (Claude), set up by a parent |
+| This lab, its guides and sample programs |
 | Competition code and strategy | The student's own work. Not in this repo |
 | PROS and LemLib | Made by their own teams (see [Licenses](#licenses)) |
 
