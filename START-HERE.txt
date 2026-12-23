@@ -1,0 +1,49 @@
+GAUTAMVERSE DRIVE LAB, VERSION 7
+
+1. Unzip this folder first.
+     Windows: right-click it, choose Extract All.
+     Mac: double-click it.
+2. Open index.html. It opens in your web browser. No internet needed to practice.
+3. Follow the seven big buttons at the top, in order:
+     1. Play   2. Computer   3. Check my robot   4. Drive it
+     5. Lift and claw   6. Drives itself   7. Score more
+   Each page gives you one small step. Stuck? Press "It didn't work".
+
+TESTING THE REAL ROBOT (with an adult)
+  1. Print TEST-DAY.pdf, or open it on a phone.
+  2. Charge both batteries all the way.
+  3. Follow the sheet from step 1 to step 11. Tick each box.
+  One program tests everything. It is already inside practice-bot, and you load it once:
+     pros mu --slot 8 --after none
+  Then tap through its pages on the Brain:
+     Page 1 Brain         Page 2 Controller    Page 3 Ports     Page 4 Sensors
+     Page 5 Roll test     Page 6 One motor     Page 7 Report
+  No motor can move until you change MOTOR_POWER from 0.
+
+AFTER THAT
+  Press "4. Drive it" in the lab.
+  Lift won't go up? Press "Fix the lift".
+  Something odd while driving? Press "Robot Doctor".
+
+LOADING ANY PROGRAM
+  It is the same six steps every time. Press "Load and run code" at the top of the lab.
+
+WHAT'S IN HERE
+  index.html      the lab
+  live.html       the Robot Doctor page
+  practice-bot    a ready-made robot project. The Robot Test is already inside.
+  sample-code     thirteen programs. File 0 is the Robot Test.
+  TEST-DAY.pdf    print this for the real robot
+  WHAT-I-SAW.txt  what your videos show
+  PARENTS.txt     one page for your parent or coach
+  tests           how everything was checked
+
+GOOD TO KNOW
+  File 1 is only the roll test from the Robot Test, in a short version that is easy to read.
+  File 1, "Where am I?" and the Doctor by itself never tell a motor to move.
+  File 9 also has driving in it, and its POWER numbers start at 0.
+  In every other program the power or speed starts at 0, so nothing moves until you change it.
+  Ports 9, 10, 18 and 19 come from a photo of your Brain. Which side is which, and the
+  minus signs, are guesses. The lift, claw and sensor ports are made up. Put in your own.
+  Always start with the lift all the way DOWN.
+  In files 11 and 12, button B stops the robot. Try B first.

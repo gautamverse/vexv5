@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Gautamverse drive lab</title>
+<meta name="claude:search" content="Interactive VEX V5 driving and coding lab for a beginner. Drive a simulated four-motor robot with two joysticks while the matching PROS and LemLib code shows live values, break and repair motors, try a roll test that finds bad motors by rolling the robot by hand, follow dead-side and lift repair guides, open the Robot Doctor that finds faults over USB, write autonomous code on a simulated Override field, plan a skills score, read every LemLib command, copy sample code, and follow one-step-at-a-time setup for Windows and Mac. White page with red for the left side and blue for the right side; a robot simulator and C++ tutorial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Left is always red, right is always blue: sticks, wheels, code, ports. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15171c,#f2f3f5);--soft:light-dark(#555b66,#b3b9c4);--line:light-dark(#d5d8de,#3a3f49);--pane:light-dark(#f1f2f4,#1f2229);--L:light-dark(#c8201f,#ff7b72);--R:light-dark(#1550c4,#7fb0ff);--ok:light-dark(#0b7a3b,#5fd38d);--tile:light-dark(#a9adb3,#4b5059);--tile2:light-dark(#8e939b,#3a3f48);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,Verdana,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,4vw,52px) max(4vw,16px)}section>*,header>*{max-width:1200px;margin-inline:auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0}h2{font-size:clamp(25px,3.6vw,36px);line-height:1.1;margin:0 auto 10px}h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}section>p{margin-inline:auto;max-width:1200px}a{color:var(--R)}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,monospace}code{background:var(--pane);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere;font-size:.92em}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button,select{min-height:44px;border:2px solid var(--ink);background:var(--bg);border-radius:8px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.l{color:var(--L)}.r{color:var(--R)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section>h3{margin-inline:auto}#count{display:block}pre{overflow-x:auto;max-width:100%}
+.cm{padding:8px 14px 2px;font:14px/1.5 "JetBrains Mono",Consolas,monospace;color:var(--soft);white-space:pre}
+.brain{background:#0c0d10;color:#8fe3ff;border:8px solid #2b2e35;border-radius:10px;padding:14px;margin:0;font-size:15px;overflow-x:auto;min-height:170px}.step pre.brain{background:#0c0d10}
+</style></head><body>
+
+<style>
+header{padding-block:22px 0}header .row{justify-content:space-between}
+#way{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}#way a{border:2px solid var(--ink);border-radius:10px;padding:10px 12px;color:inherit;text-decoration:none;display:block;line-height:1.3}#way a[aria-current]{background:var(--sun);color:#15171c;border-color:#15171c}#way span{display:block;font-size:14px}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;padding-top:8px}nav a{padding:10px 0;color:inherit}nav a[data-on]{font-weight:700;text-decoration-thickness:3px}[hidden]{display:none!important}
+@media(max-width:1080px){#way{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:700px){#way{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#lab{padding-block:18px 40px}
+.stage{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+#field{display:block;width:100%;border-radius:10px;background:var(--tile)}
+.sticks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.stk{text-align:center}.pad{position:relative;width:min(150px,38vw);aspect-ratio:1;margin:6px auto;border-radius:50%;background:var(--pane);border:3px solid currentColor;touch-action:none;cursor:grab}
+.pad::before,.pad::after{content:"";position:absolute;background:var(--line)}.pad::before{left:50%;top:10%;height:80%;width:2px}.pad.x::after{top:50%;left:10%;width:80%;height:2px}
+.nub{position:absolute;left:50%;top:50%;width:42%;aspect-ratio:1;border-radius:50%;background:currentColor;transform:translate(-50%,-50%);z-index:1}
+.say{background:var(--sun);color:#15171c;padding:12px 16px;border-radius:8px;margin:12px 0 0;min-height:78px;max-width:none}
+#code{background:var(--pane);border-radius:10px;padding:8px 0;margin:10px 0 0;list-style:none;font-size:14px;overflow-x:auto}
+#code button{display:block;width:max-content;min-width:100%;text-align:left;border:0;border-radius:0;background:none;min-height:30px;padding:3px 14px;font:14px/1.5 "JetBrains Mono",monospace;white-space:pre}
+#code button:hover,#code button[aria-pressed=true]{background:var(--sun);color:#15171c}#code button[aria-pressed=true] *,#code button:hover *{color:#15171c}
+.v{font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:10px}
+#explain{border:2px solid var(--ink);border-radius:8px;padding:12px 16px;margin-top:10px;min-height:104px}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}#code button{white-space:pre-wrap;width:100%;overflow-wrap:anywhere}#code .cm{white-space:pre-wrap}}
+</style>
+<header><div class="row"><h1>Gautamverse drive lab</h1></div>
+<div id="way" aria-label="Your path"></div>
+<nav aria-label="Help and practice"><a href="#load">Load and run code</a><a href="live.html">Robot Doctor</a><a href="#liftfix">Fix the lift</a><a href="#fix">Fix a dead side</a><a href="#field">Practice field</a><a href="#lemlib">LemLib commands</a><a href="#type">Type it</a><a href="#yours">Make it yours</a><a href="#words">Words to know</a><a href="#rules">Team rules</a></nav></header>
+<style>
+#missions{display:flex;flex-wrap:wrap;gap:8px 24px}#missions span::before{content:"○ ";font-weight:700}#missions .done{color:var(--ok);font-weight:600}#missions .done::before{content:"✓ "}
+#motors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-block:14px}
+.m{background:var(--pane);border-radius:10px;padding:14px;border-top:8px solid currentColor}.m>*{color:var(--ink)}.m h3{color:inherit}.m button,.m select{width:100%;margin-top:8px;padding-inline:6px}
+.led{display:inline-block;width:13px;height:13px;border-radius:50%;background:#e01818;box-shadow:0 0 0 3px #e0181844;margin-right:8px;vertical-align:-1px}.led.off{background:#555;box-shadow:none}
+@media(max-width:400px){.m{padding:10px}}
+</style><style>.tabs{border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:12px}.tabs button{flex:1}.brain{font-size:14px}@media(min-width:821px){.stage>div:first-child{position:sticky;top:12px}}</style>
+<section id="lab" data-view="play"><div class="stage"><div>
+<p style="margin-bottom:8px">This is a practice robot, so nothing here can break. <b id="next"></b></p>
+<svg id="field" viewBox="0 0 96 66" role="img" aria-label="Top view of the practice robot on a field"></svg>
+<div class="sticks"><div class="stk l"><b>Left stick</b><div class="pad" id="padL"><div class="nub"></div></div><span class="mono" id="vL">0</span></div>
+<div class="stk r"><b>Right stick</b><div class="pad" id="padR"><div class="nub"></div></div><span class="mono" id="vR">0</span></div></div>
+<div class="row" style="justify-content:center"><label class="row"><input type="checkbox" id="stay" style="width:22px;height:22px"> Sticks stay where I leave them</label><button id="center">Stop</button></div>
+<p style="text-align:center;margin:8px auto 0"><small id="keys"></small></p>
+<p class="say" id="say" aria-live="off"></p><div id="missions" style="margin-top:14px"></div></div>
+<div><div class="row tabs"><button data-panel="code">Code</button><button data-panel="bench">Motors</button></div>
+<div id="pcode"><div class="row"><button data-mode="tank">Tank: one stick per side</button><button data-mode="arcade">Arcade: one drives, one turns</button></div>
+<div class="row" style="margin-top:8px"><button data-stage="1">Step 1: just motors</button><button data-stage="2">Step 2: with LemLib</button></div>
+<div class="row" style="margin-top:8px"><b>POWER</b><button data-pow="0">Off (0)</button><button data-pow="40">Slow (40)</button><button data-pow="127">Full (127)</button></div>
+<p style="margin:12px 0 0">This code is driving the robot right now. <b>Tap any line</b> to see what it means.</p>
+<div id="explain"></div><ol id="code"></ol><button class="go" id="copydrive" style="margin-top:10px">Copy this sample code</button><p style="margin-top:8px"><small>The copy starts with POWER = 0 and example ports. Use it when you get to <a href="#drive">Drive it</a>.</small></p></div>
+<div id="bench"><p>These are the gears on your robot's <b class="r">right</b> side, the side with the green gear. All seven turn together. <b>Neighbors always turn opposite ways.</b> So the two motors turn opposite ways, and <b>one needs a minus sign</b>.</p>
+<svg id="gears" viewBox="0 0 271 102" role="img" aria-label="Seven gears in a row. The back motor turns the second gear and the front motor turns the fifth gear." style="width:100%;display:block"></svg>
+<p id="gsay" style="font-weight:600;min-height:3em;margin:4px 0 10px"></p>
+<div class="row" style="margin-bottom:10px"><button class="go" id="mybug">Show me my robot's problem</button></div>
+<div class="row"><button class="go" id="break" style="font-weight:400">Break my robot, I'll fix it</button><button id="reset">Reset the robot</button></div><p style="margin:10px 0"><b id="bmsg" role="status"></b></p>
+<h3>Roll test</h3><p>Roll the robot by hand and the Brain counts how far each motor turned. No motor is powered.</p>
+<pre class="brain" id="brain"></pre><div class="row" style="margin-top:10px"><button class="go" id="roll">Roll it forward by hand</button><b id="dup" class="l" role="status"></b></div>
+<div id="motors"></div><div class="row" id="tight"></div>
+<details style="margin-top:18px"><summary>Read the roll test code, line by line</summary><div id="chk"></div></details>
+<style>#chk div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px 18px;padding:10px 0;border-top:1px solid var(--line)}#chk code{background:none;padding:0}@media(max-width:700px){#chk div{grid-template-columns:minmax(0,1fr)}}</style></div></div></div></section>
+
+
+
+<style>
+#fix .box{border:3px solid var(--ink);border-radius:12px;padding:clamp(16px,3vw,28px);margin-top:14px}#fix ol{padding-left:22px;margin:0 0 14px}#fix li{margin-bottom:6px}
+#fix .q{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:8px}.know{border-bottom:1px solid var(--line);padding-bottom:10px}
+.safe{background:var(--sun);color:#15171c;padding:12px 16px;border-radius:8px}
+</style>
+<section id="fix" data-view="fix"><h2 id="fixh">One side won't move? Find it in minutes</h2>
+<p class="safe"><b>Before you touch the real robot:</b> get an adult. Put the lift all the way down and tie or pin it. Turn the Brain off and unplug the battery before you touch cables, gears or wheels. Keep fingers, hair and strings away from anything that turns. Stop if you notice heat, grinding or wobbling.</p>
+<p>One question at a time. Do what it says on the real robot, then tap what you saw. "I'm not sure" is a good answer.</p><div class="box" id="tree"></div></section>
+
+<style>
+#setup{background:var(--pane)}.dots{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.dots button{width:48px;padding:0;font-weight:700}.dots .ok{border-color:var(--ok);color:var(--ok)}.dots button[aria-pressed=true]{background:var(--sun);color:#15171c;border-color:#15171c}
+.step h3{font-size:23px;margin-bottom:12px;outline:none}#tip{background:var(--sun);color:#15171c;border-radius:8px;padding:12px 16px;margin-top:14px}#tip a{color:#15171c}#tip pre{background:#fff8}.ph{display:grid;grid-template-columns:1fr 1fr;gap:12px}figure{margin:0}figcaption{font-size:14px;margin-top:6px}#wiz pre:not(.brain){white-space:pre-wrap;overflow-wrap:anywhere}.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;background:var(--bg);border-radius:12px;padding:clamp(14px,2.5vw,24px);margin-top:14px}
+.step img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;max-height:380px;object-fit:contain;background:#fff}.step label{font-weight:600;font-size:19px;display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}.step input{width:26px;height:26px;flex:none}
+.step pre{background:var(--pane);padding:12px;border-radius:8px;margin:8px 0;font-size:14px;overflow-x:auto}.see{border-top:1px solid var(--line);padding-top:8px}
+.ide{background:#1e1f24;color:#e6e6e6;border-radius:8px;padding:14px;font-size:15px}.ide div{padding:5px 10px}.ide .hit{outline:3px solid var(--sun);border-radius:5px;font-weight:600}
+#bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin-block:12px}#bar i{display:block;height:100%;width:0;background:var(--ok)}
+@media(max-width:760px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="setup" data-view="wiz"><div id="wiz"></div><div id="armlab" hidden><h3 style="margin-top:26px;font-size:24px">Practice lift and claw</h3><p>Hold the buttons. This is only pretend.</p>
+<style>.arm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;background:var(--bg);border-radius:12px;padding:18px}.arm svg{width:100%;max-height:400px}.pad2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.pad2 button{min-height:58px;touch-action:none;user-select:none;-webkit-user-select:none}.pad2 button:active{background:var(--sun);color:#15171c}#armcode div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:6px 18px;padding:10px 0;border-top:1px solid var(--line)}#armcode code{background:none;padding:0}@media(max-width:760px){.arm,#armcode div{grid-template-columns:minmax(0,1fr)}}</style>
+<div class="arm"><svg viewBox="0 0 300 290" role="img" aria-label="A lift with a claw"><rect x="84" y="80" width="12" height="190" fill="#b9bdc4"/><rect x="204" y="80" width="12" height="190" fill="#b9bdc4"/><g id="lstage"><rect x="100" y="76" width="9" height="180" fill="#8b919b"/><rect x="191" y="76" width="9" height="180" fill="#8b919b"/><rect x="100" y="76" width="100" height="7" fill="#8b919b"/></g><rect x="50" y="216" width="34" height="26" rx="4" fill="#2b2e35"/><rect x="216" y="216" width="34" height="26" rx="4" fill="#2b2e35"/><rect x="60" y="268" width="180" height="12" fill="#b9bdc4"/><circle cx="82" cy="278" r="12" fill="#555b66"/><circle cx="218" cy="278" r="12" fill="#555b66"/><g id="lcar"><rect x="106" y="-10" width="88" height="16" fill="#e8b100"/><rect x="134" y="-28" width="32" height="26" rx="4" fill="#2b2e35"/><g id="cl"><path d="M150 0L128 30L140 58L148 54L140 32L152 8z" fill="#c8201f"/></g><g id="cr"><path d="M150 0L172 30L160 58L152 54L160 32L148 8z" fill="#c8201f"/></g></g></svg>
+<div><div class="pad2"><button id="bL1"><b>L1</b> lift up</button><button id="bR1"><b>R1</b> claw close</button><button id="bL2"><b>L2</b> lift down</button><button id="bR2"><b>R2</b> claw open</button></div><p class="say" id="asay" style="margin:0 0 14px"></p>
+<label class="row">LIFT_TOP <select id="ltop"><option>200</option><option>400</option><option>600</option><option value="800">800 (too big)</option></select></label>
+<label class="row" style="margin-top:10px"><input type="checkbox" id="lbad" style="width:22px;height:22px"> Give both lift motors the same sign</label></div></div>
+<details style="margin-top:14px;background:var(--bg);border-radius:8px;padding:10px 14px"><summary>Read the lift and claw code, line by line</summary><div id="armcode"></div></details></div>
+<div id="errbox"><h3 style="margin-top:26px">When you see an error</h3><div id="errs"></div>
+<h3 style="margin-top:22px">Rather watch it?</h3><p>Videos made by other people: <a href="https://www.youtube.com/watch?v=4DwnphVdJZY">Setting up PROS with LemLib</a> and <a href="https://www.youtube.com/watch?v=NXcamaqI6t4">PROS for beginners, part 2: LemLib</a>. If a video and this page don't match, follow this page.</p></div></section>
+
+<style>
+#errs details,#mine details{background:var(--bg);border-radius:8px;padding:10px 14px;margin-top:8px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.ex{border-top:2px solid var(--ink);padding-block:18px}.ex input{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:8px 12px;font-family:"JetBrains Mono",monospace}.ex .row{margin-top:10px}.fb{font-weight:600}.fb.ok{color:var(--ok)}
+#mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-block:14px}#mt fieldset{border:2px solid currentColor;border-radius:10px;padding:10px 12px;margin:0}#mt legend{font-weight:600}#mt label{display:block;color:var(--ink);font-size:15px;margin-bottom:8px}#mt select{width:100%}
+#plan{border:3px solid var(--ink);border-radius:12px;padding:16px 20px}#plan li{margin-bottom:6px}
+@media(max-width:820px){#mt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#rules{background:var(--sun);color:#15171c}#rules a{color:#15171c}#rules li{margin-bottom:8px}
+</style>
+<section id="mine" data-view="wiz" style="background:var(--pane);padding-top:0"><h2>My robot</h2><p>Write down what the roll test says. The page remembers it on this computer.</p>
+<div id="mt"></div><div id="plan"></div><div style="margin-top:12px"><button id="clearmine">Clear my answers</button></div>
+<details><summary>What else LemLib needs to know about my robot</summary>
+<p style="margin-top:8px"><b>Track width:</b> the distance from the middle of the left wheels to the middle of the right wheels, in inches.</p><img src="img/track.jpg" alt="Diagram of track width measured between left and right wheel centers" style="max-width:min(420px,100%);border-radius:8px">
+<p><b>Wheel type:</b> the size, and whether it's new or old. LemLib has a name for each, like <code>NEW_4</code> or <code>NEW_325</code>.</p>
+<p><b>Drivetrain rpm:</b> how fast the <i>wheels</i> turn. Motor cartridges are red 100, green 200 and blue 600. With no gears between motor and wheel, use the cartridge number. With gears, multiply it by motor-gear teeth ÷ wheel-gear teeth. Example: blue 600 with 36 teeth driving 60 teeth is 360.</p>
+<p><b>Inertial Sensor:</b> not needed for driving. Add one later so LemLib can turn to exact angles in autonomous.</p></details></section>
+
+<section id="type" data-view="type"><h2>Type it yourself</h2><p>Typing a line with your own hands is how it stops looking scary. Extra spaces are fine. This checks your line against a pattern. The real test is pressing Build. If it's wrong, the page tells you what to look at.</p><div id="exs"></div></section>
+
+<section id="yours" data-view="yours" style="background:var(--pane)"><h2>Make it yours</h2><p>Do these after your robot drives. Change one thing, build, try it. This is how sample code becomes <b>your</b> code.</p><div id="ups"></div>
+<style>#ups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}#ups>div{background:var(--bg);border-radius:10px;padding:16px}#ups pre{background:var(--pane);padding:12px;border-radius:8px;font-size:13px;margin:0 0 10px}@media(max-width:980px){#ups{grid-template-columns:minmax(0,1fr)}}</style>
+<h2 id="words-h" style="margin-top:40px">Words to know</h2><div id="words"></div><style>#words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}#words div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:10px 0}@media(max-width:700px){#words{grid-template-columns:minmax(0,1fr)}}</style></section>
+
+<style>
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:12px}#fmap{width:100%;display:block;border-radius:10px;background:#2b2e35;cursor:crosshair}
+#fcode{width:100%;height:270px;font:15px/1.6 "JetBrains Mono",Consolas,monospace;border:2px solid var(--ink);border-radius:8px;background:var(--pane);color:inherit;padding:12px;resize:vertical;white-space:pre;overflow:auto;tab-size:4}
+#fchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}#fchips button{font-size:15px;padding:4px 10px}.oops{color:var(--L);font-weight:600}.say.oops{color:#8a1010}
+#flog{list-style:none;padding:0;margin:10px 0;font-size:15px;min-height:52px}#fgoals{padding-left:24px}#fgoals li{margin-bottom:6px}#fgoals .done{color:var(--ok)}#fgoals .done b::after{content:" ✓"}
+.big{font-size:30px;font-weight:700;line-height:1}.sbox{display:flex;gap:28px;margin:12px 0 4px}.sbox span{display:block;font-size:14px}#ftap{background:var(--pane);border-radius:8px;padding:8px 12px;margin-top:10px}
+@media(max-width:820px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}.six>div{background:var(--pane);border-radius:12px;padding:16px 18px}.six b.n{display:block;font-size:30px;line-height:1;margin-bottom:8px}.six pre{background:var(--bg);padding:10px;border-radius:8px;font-size:14px;margin:8px 0;white-space:pre-wrap}#pload table{border-collapse:collapse;width:100%}#pload td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}#pload td:first-child{font-weight:600;width:34%}@media(max-width:820px){.six{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="pload" data-view="load"><h2>Load and run code</h2><p>It is the same six steps every time, for every program.</p>
+<div class="six"><div><b class="n">1</b><h3>Save</h3><p>In VS Code, <b>src</b>, then <b>main.cpp</b>.<br>Windows: Ctrl S. Mac: Cmd S.</p></div>
+<div><b class="n">2</b><h3>Plug in</h3><p>USB cable from the computer to the Brain. The Brain is on.</p></div>
+<div><b class="n">3</b><h3>Open the terminal</h3><p>Click the PROS icon on the left, then <b>Integrated Terminal</b>.</p></div>
+<div><b class="n">4</b><h3>Load</h3><p>Paste this line and press Enter.</p><pre>pros mu --slot 8 --after none</pre><button id="loadcmd">Copy it</button><p style="margin-top:8px"><small>It builds and sends the code. 8 is the slot on the Brain. Use a slot that is empty or already yours.</small></p></div>
+<div><b class="n">5</b><h3>Unplug</h3><p>Take out the USB cable before anything can move. (Only the Robot Doctor page needs it plugged in.)</p></div>
+<div><b class="n">6</b><h3>Run</h3><p>On the Brain, tap <b>practice-bot</b>, then <b>Run</b>.</p><p><b>Stop:</b> tap Stop on the Brain, or hold the controller's power button.</p></div></div>
+<h3 style="margin-top:28px">If something goes wrong</h3><table><tbody>
+<tr><td>Red words in the terminal</td><td>Read the <b>first</b> red line. It names a line number. Look at that line and the one above it.</td></tr>
+<tr><td>"No v5 ports were found!"</td><td>Is the Brain on? Try another USB cable. Close VEXcode and the Robot Doctor page.</td></tr>
+<tr><td>"pros" is not found</td><td>Open the terminal from the PROS menu, not from the VS Code menu.</td></tr>
+<tr><td>The Brain still does the old thing</td><td>Did you save? Did you run slot 8? Load it once more.</td></tr>
+<tr><td>It runs, but nothing moves</td><td>Look for POWER, SPEED or MOTOR_POWER near the top of the code. They all start at 0.</td></tr></tbody></table></section>
+
+<section id="pfield" data-view="field"><h2>Practice field</h2><p>Write lines and watch the robot do them. This is the 60-second skills run, on the real Override map. x goes right, y goes up, and the middle is 0, 0.</p>
+<div class="fgrid"><div><svg id="fmap" viewBox="0 0 156 156" role="img" aria-label="Map of the Override field with the robot, goals, pins, cups and Toggles"></svg>
+<div id="ftap" class="row" hidden><b id="ftapt"></b><button id="fdrive">Drive here</button><button id="flook">Look here</button></div>
+<div class="sbox"><div><b class="big" id="fscore">0</b><span>points</span></div><div><b class="big" id="ftime">0.0</b><span>of 60 seconds</span></div><div><b class="big" id="fbest">0</b><span>my best</span></div></div><p id="fparts" style="font-size:15px"></p><ul id="flog" aria-live="off"></ul></div>
+<div><p class="say" id="fmsg" role="status" style="margin:0 0 12px;min-height:0"></p><label for="fcode"><b>My code</b></label><textarea id="fcode" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div id="fchips"></div><div class="row"><button class="go" id="fgo">Run it</button><button id="fstop">Stop</button><label class="row">Speed <select id="ffast"><option value="1">Normal</option><option value="4">4 times faster</option></select></label></div>
+<label class="row" style="margin-top:12px"><input type="checkbox" id="freal" style="width:22px;height:22px;flex:none"> <span>Make it more like real life: wheels slip and the start is a little off</span></label>
+<div class="row" style="margin-top:12px"><button id="fcopy">Copy my code</button><button id="fclear">Erase my code</button></div></div></div>
+<h3 style="margin-top:26px">Goals</h3><ol id="fgoals"></ol>
+<p><small>The pretend robot has 4-inch wheels, a 12-inch track and green motors with no gears. Its lift goes up 5 inches for every 100, and the claw is 10 inches in front of its middle. Your robot has other numbers, so test every move for real. Pins lying down can't be picked up here. Map and points: Game Manual v2.2, FO-1, FO-2 and section 3.</small></p></section>
+
+<style>
+#score table{border-collapse:collapse;width:100%;margin:12px auto}#score td,#score th{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}#score th{border-bottom:2px solid var(--ink)}#score td:first-child{font-weight:700;font-size:20px;white-space:nowrap}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;background:var(--pane);border-radius:12px;padding:20px;margin-block:14px}.calc label{display:block;margin-bottom:14px}.calc input[type=range]{width:100%;height:32px;accent-color:var(--R)}@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}#score td,#score th{padding:8px 6px}}
+</style>
+<section id="score" data-view="score"><h2>Road to 100</h2>
+<p class="say" style="margin:0 auto 16px;min-height:0;max-width:1200px"><b>The truth about 100.</b> In a normal match the robot drives itself for only 15 seconds, and it may hold one pin and one cup at a time. 100 won't happen there. The place to chase 100 is the <b>Autonomous Coding Skills</b> run: 60 seconds, your robot alone. Even there, 100 is a top score. On one list of 77 high school teams in British Columbia (seen 22 December 2026), one team had 100 or more, and 39 teams had 0.</p>
+<p>So climb one step at a time. Every step is a real score you can use.</p>
+<table><thead><tr><th>Points</th><th>What the robot does</th><th>What must work first</th></tr></thead><tbody>
+<tr><td>8</td><td>Drives to the middle and stops there.</td><td>Both sides drive. One move.</td></tr>
+<tr><td>18</td><td>Puts its starting pin on the middle goal, yellow side up, and stays.</td><td>The lift goes up by motor, to about 9 inches. The claw opens.</td></tr>
+<tr><td>28</td><td>One more yellow pin. <b>Good fit for your tall lift:</b> put a cup on your first pin, then a second pin on top. The middle goal needs no Toggle.</td><td>Picking up a cup and a pin, and placing them higher.</td></tr>
+<tr><td>48</td><td>Four yellow pins, then ends in the middle.</td><td>Exact moves. An Inertial Sensor helps a lot.</td></tr>
+<tr><td>108</td><td>Ten yellow pins and ends in the middle.</td><td>About one pin every 5 seconds, stacking with cups, and Toggles so other goals count too.</td></tr></tbody></table>
+<h3>Try your own plan</h3><div class="calc"><div><label>Yellow pins that count (10 each): <b id="syv"></b><input type="range" id="sy" min="0" max="14" value="1"></label><label>Red or blue pins that count (5 each): <b id="scv"></b><input type="range" id="sc" min="0" max="10" value="0"></label><label>Seconds for one pin, there and back: <b id="stv"></b><input type="range" id="st" min="3" max="25" value="15"></label><label class="row"><input type="checkbox" id="sp" checked style="width:22px;height:22px"> End in the middle (8)</label></div>
+<div><div class="sbox" style="margin-top:0"><div><b class="big" id="stot"></b><span>points</span></div><div><b class="big" id="stime"></b><span>seconds, about</span></div></div><p id="smsg" role="status" style="font-weight:600"></p><p><small>The time counts 8 seconds to start, place the first pin and park. It's a guess to help you plan.</small></p></div></div>
+<h3>Rules that decide points</h3><ul>
+<li>Yellow pins on the four sides count only if that side's Toggle is the right color: red on the left and bottom, blue on the top and right. All Toggles start yellow.</li>
+<li>Yellow pins on the middle goal count only if your robot ends in the middle. In a match, nobody may place there in the last 10 seconds.</li>
+<li>One yellow pin in each of the nine goals, plus the middle, makes 98. To pass that, you stack: pin, cup, pin.</li>
+<li>The robot starts inside an 18-inch cube. In the match it may be 24 inches wide and long, and <b>50 inches tall</b>. Measure yours with the lift all the way up.</li>
+<li>In a match, never take placed pins off a goal, and stay on your side of the line in autonomous.</li></ul>
+<h3>In a match</h3><p>Your 15 seconds still matter. The team with more points after autonomous gets 12 extra. One good pin can win that.</p>
+<p><small>Rules from the <a href="https://manuals.vex.com/v5/override/v2.2/skills/">Override Game Manual v2.2</a>. Team scores from <a href="https://penguinrobotics.ca/skills">Penguin Robotics</a>. Rules can change, so check the newest manual before an event.</small></p></section>
+
+<style>.lem{display:grid;grid-template-columns:220px minmax(0,1fr) 170px;gap:14px;border-top:1px solid var(--line);padding:12px 0}.lem code{display:block;margin-top:6px;padding:6px 10px;font-size:14px}.lem b{overflow-wrap:anywhere}.lem i{font-style:normal;font-size:14px;font-weight:600}.w-now{color:var(--ok)}.w-auto{color:var(--R)}.w-extra{color:var(--soft)}#lemlist h3{margin-top:26px}@media(max-width:820px){.lem{grid-template-columns:minmax(0,1fr);gap:4px}}</style>
+<section id="lemlib" data-view="lemlib"><h2>LemLib commands</h2><p>Every driving command in LemLib 0.5.6, in plain words, with one real line each. You don't need them all. Start with the green ones. The blue ones are for autonomous.</p><div id="lemlist"></div></section>
+
+<section id="rules" data-view="rules"><h2>Keep it your own work</h2><ul>
+<li>The Student-Centered Policy says AI may <b>teach</b> you code, but it may not <b>write</b> your team's code. AI made this page and its sample code. Use them to get your robot working and to learn. Before a competition, write your own program. Anything you keep must be changed for your robot, tested, understood and credited.</li>
+<li>Write your real program yourself, starting from LemLib's own <a href="https://github.com/LemLib/LemLib/blob/stable/src/main.cpp">public example</a> and <a href="https://lemlib.readthedocs.io/en/stable/tutorials/2_configuration.html">guide</a>. Libraries are allowed when you understand them and can explain your code.</li>
+<li>Write in a code comment that you used LemLib and where you learned it. Keep AI suggestions turned off in VS Code.</li>
+<li>Parents and mentors can explain ideas and help find problems. They can't type or write the team's code.</li></ul>
+<p>Read it from the source: <a href="https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy">Student-Centered Policy</a>. Not sure about something? Ask your coach before the event.</p>
+<p><small style="color:inherit">Setup photos and the track width drawing are from the LemLib docs, © 2024 Liam Teale and LemLib contributors, MIT License. The practice-bot project contains PROS 4.2.3 (Mozilla Public License 2.0) and LemLib. Sample code built with PROS 4.2.3 and LemLib 0.5.6. Motor light meanings are from the <a href="https://kb.vex.com/hc/en-us/articles/360035952091-Using-the-Smart-Port-Light-on-the-V5-Smart-Devices">VEX Library</a>.</small></p></section>
+
+<script src="code.js"></script>
+<script src="field.js"></script>
+<script src="lab.js"></script>
+<script src="auto.js"></script>
+</body></html>

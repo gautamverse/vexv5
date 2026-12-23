@@ -1,0 +1,383 @@
+TEST RESULTS, 22 December 2026. Final files, version 7.
+
+NOT TESTED: his real robot, Brain, controller, lift or claw; the Doctor over a real USB cable; set-up on a real Windows or Mac computer; loading a program onto a real Brain. Everything below is a build or a simulation.
+
+A. EVERY PROGRAM built in practice-bot. PROS 4.2.3, LemLib 0.5.6, Arm GCC 14.2.1. File 9 drives too, so it uses motor commands. doctor.hpp alone uses none.
+   PASS  0-robot-test.cpp  motor-move functions used: 1
+   PASS  1-robot-checker.cpp  motor-move functions used: 0
+   PASS  10-where-am-i.cpp  motor-move functions used: 0
+   PASS  11-tune-my-moves.cpp  motor-move functions used: 1
+   PASS  12-autonomous-practice.cpp  motor-move functions used: 2
+   PASS  2-tank-motors.cpp  motor-move functions used: 1
+   PASS  3-arcade-motors.cpp  motor-move functions used: 1
+   PASS  4-tank-lemlib.cpp  motor-move functions used: 1
+   PASS  5-arcade-lemlib.cpp  motor-move functions used: 1
+   PASS  6-tank-live-view.cpp  motor-move functions used: 1
+   PASS  7-whole-robot-tank.cpp  motor-move functions used: 1
+   PASS  8-whole-robot-arcade.cpp  motor-move functions used: 1
+   PASS  9-robot-doctor.cpp  motor-move functions used: 1
+   PASS  change1-arcade1.cpp  motor-move functions used: 1
+   PASS  change1-arcade2.cpp  motor-move functions used: 1
+   PASS  change1-tank1.cpp  motor-move functions used: 1
+   PASS  change1-tank2.cpp  motor-move functions used: 1
+   PASS  change2-arcade1.cpp  motor-move functions used: 1
+   PASS  change2-arcade2.cpp  motor-move functions used: 1
+   PASS  change2-tank1.cpp  motor-move functions used: 1
+   PASS  change2-tank2.cpp  motor-move functions used: 1
+   PASS  change3-arcade1.cpp  motor-move functions used: 1
+   PASS  change3-arcade2.cpp  motor-move functions used: 1
+   PASS  change3-tank1.cpp  motor-move functions used: 1
+   PASS  change3-tank2.cpp  motor-move functions used: 1
+   PASS  custom-arcade1.cpp  motor-move functions used: 1
+   PASS  custom-arcade2.cpp  motor-move functions used: 1
+   PASS  custom-tank1.cpp  motor-move functions used: 1
+   PASS  custom-tank2.cpp  motor-move functions used: 1
+   PASS  lemlib-commands.js: all 30 lines on the LemLib commands page build together
+
+B. ROBOT DOCTOR on a simulated robot, one fault at a time
+   PASS healthy, standing still
+   PASS healthy, driving
+   PASS healthy, rolled and turned by hand
+   PASS healthy, lift goes up and holds
+   PASS claw squeezing a pin is not a fault
+   PASS battery 12%                                                Battery almost empty. Charge it
+   PASS battery 35%                                                Battery low. Charge it
+   PASS battery cannot be read: no false alarm
+   PASS controller off                                             Controller not connected
+   PASS port 10 typed twice                                        Port 10 is in the code twice
+   PASS cable of port 18 out                                       Port 18: no motor found
+   PASS a sensor in port 18                                        Port 18: that is not a motor
+   PASS port 7 hot                                                 Port 7 is hot. Let it rest
+   PASS wrong sign, rolled by hand: named after rolling            Ports 18 and 19: flip ONE sign
+   PASS wrong sign, driven: both push and stay still               Ports 18 and 19 push, no turn. STOP
+   PASS   then rolled by hand: now it knows it is the sign         Ports 18 and 19: flip ONE sign
+   PASS   sign fixed and rolled again: all clear
+   PASS wheels blocked on both sides                               Ports 9 and 10 push, no turn. STOP
+   PASS one motor left and it is jammed                            Port 19: no motor found
+   PASS port 19 not joined to its wheels                           Port 18 turns alone. Loose part?
+   PASS cable of port 10 cut out for a moment                      Port 10 cable cut out
+   PASS lift creeps up                                             Lift is slow or weak
+   PASS   lift fixed: clears by itself
+   PASS lift signs wrong: both push and stay still                 Ports 7 and 8 push, no turn. STOP
+   PASS one lift tower goes faster                                 Lift: port 7 is ahead of 8
+   PASS one side slower: it curves                                 It curves. One side is slower
+   PASS POWER still 0                                              Sticks move but motors are off
+   PASS a motor in port 12 that the code does not use              Port 12 is not in the code
+   PASS three problems at once                                     Battery low. Charge it
+   ALL DOCTOR CHECKS PASSED
+
+C. SELF-DRIVING PROGRAMS with LemLib's real movement code on a simulated robot
+   11-tune-my-moves, TEST_SPEED 0
+   PASS speed 0: button A moves nothing                                x 0.0  y 0.0  angle 0  lift 0
+   11-tune-my-moves, TEST_SPEED 60
+   PASS A drives 24 inches                                             x 0.0  y 24.0  angle 0  lift 0
+   PASS Y turns right 90                                               x 0.0  y 24.0  angle 92  lift 0
+   PASS B stops it in the middle of a move                             x 9.6  y 23.6  angle 92  lift 0
+   PASS it still works after a stop                                    x 33.6  y 22.7  angle 92  lift 0
+   ALL PASSED
+   12-autonomous-practice, all 0
+   PASS speed 0: X moves nothing                                       x 0.0  y 0.0  angle 0  lift 0
+   PASS   and it says ready again                                      x 0.0  y 0.0  angle 0  lift 0
+   12-autonomous-practice, AUTO 60, LIFT 40, CLAW 40
+   PASS X drives forward 12 inches                                     x 0.0  y 12.0  angle 0  lift 0
+   PASS   and it says ready again                                      x 0.0  y 12.0  angle 0  lift 0
+   PASS liftTo(150) stops near 150                                     x 0.0  y 12.0  angle 0  lift 137
+   PASS liftTo(9999) never goes above LIFT_TOP                         x 0.0  y 12.0  angle 0  lift 187
+   PASS liftTo(0) comes back down                                      x 0.0  y 12.0  angle 0  lift 14
+   PASS lift cable out: it does not move                               x 0.0  y 12.0  angle 0  lift 14
+   PASS claw closes                                                    x 0.0  y 12.0  angle 0  lift 14
+   PASS   then holds                                                   x 0.0  y 12.0  angle 0  lift 14
+   PASS B stops everything, and nothing starts again                   x -2.9  y 39.2  angle -5  lift 14
+   ALL PASSED
+
+D. PRACTICE FIELD against LemLib's real code: same eleven moves
+   PASS drive to -36, -5  field -35.8 -5.0 90 1.0s   LemLib -35.8 -5.0 90 1.0s
+   PASS drive to -16, -12  field -15.7 -12.0 100 1.5s   LemLib -15.7 -12.1 100 1.5s
+   PASS drive to -30, 20  field -29.9 20.2 45 1.4s   LemLib -29.9 20.3 44 1.5s
+   PASS drive to 0, 48  field 0.0 48.3 0 1.5s   LemLib 0.0 48.3 0 1.6s
+   PASS drive to 30, 30  field 30.1 30.2 40 1.8s   LemLib 30.1 30.4 40 1.8s
+   PASS drive to -20, 40  field -20.2 40.1 -54 1.7s   LemLib -20.4 40.1 -54 1.7s
+   PASS turn to 90  field 0.0 0.0 93 1.0s   LemLib 0.0 0.0 93 1.0s
+   PASS turn to -135  field 0.0 0.0 -138 1.3s   LemLib 0.0 0.0 -138 1.3s
+   PASS turn to 45  field 0.0 0.0 44 0.6s   LemLib 0.0 0.0 45 0.6s
+   PASS look at 30, -10  field 0.0 0.0 111 1.0s   LemLib 0.0 0.0 111 1.1s
+   PASS look at 0, 0  field -50.0 20.0 112 0.6s   LemLib -50.0 20.0 112 0.6s
+   ALL MATCH
+
+E. PRACTICE FIELD points and messages
+   PASS map: 9 goals, 4 Toggles, 36 cups less the 4 under lying-down pins 
+   PASS nothing done = 0 
+   PASS touching the diamond = 8 
+   PASS just outside = 0 
+   PASS yellow on middle, parked = 18 
+   PASS yellow on middle, not parked = 0 
+   PASS yellow on a side goal needs the Toggle 
+   PASS red counts on red sides, not on blue sides 
+   PASS one yellow in every goal, all Toggles, parked = 98 
+   PASS stack: pin, cup, pin works 
+   PASS pin on pin is refused 
+   PASS cup on an empty goal is refused 
+   PASS too low is refused 
+   PASS stops at 60 seconds 
+   PASS 60 seconds hold still at pc end 
+   PASS says what is wrong: chassis.moveToPoint(1, 2); -> This one needs 3 numbers with commas between: x, y, most time.
+   PASS says what is wrong: chassis.moveToPoint(1, 2, 3000) -> Put a semicolon ; at the end of the line.
+   PASS says what is wrong: Chassis.movetopoint(1,2,3); -> Almost! Write it exactly like this: chassis.moveToPoint
+   PASS says what is wrong: drive(3); -> I don't know "drive". Look at the buttons above the box for the names I know.
+   PASS says what is wrong: chassis.moveToPose(1,2,3,4); -> That is a real LemLib command, but this practice field can't show it. Use moveToPoint and turnToHeading here.
+   PASS says what is wrong: chassis.moveToPoint(1, 2, 3); -> The last number is time. 1000 means one second.
+   PASS says what is wrong: chassis.moveToPoint(1, 2, 3000, {.speed = 4}); -> Inside { } this field knows .forwards = false and .maxSpeed = 60.
+   PASS backward works 
+   ALL PASSED
+
+F. LIFT AND CLAW with the controller, simulated motors
+   7-whole-robot-tank, POWER 0
+   PASS POWER 0: lift and claw get no push
+   7-whole-robot-tank, POWER 40
+   PASS up stops at LIFT_TOP
+   PASS letting go holds still
+   PASS down stops at the bottom
+   PASS lift cable out: does not move
+   PASS R1 closes
+   PASS R2 opens
+   PASS claw stops when let go
+   8-whole-robot-arcade, POWER 0
+   PASS POWER 0: lift and claw get no push
+   8-whole-robot-arcade, POWER 40
+   PASS up stops at LIFT_TOP
+   PASS letting go holds still
+   PASS down stops at the bottom
+   PASS lift cable out: does not move
+   PASS R1 closes
+   PASS R2 opens
+   PASS claw stops when let go
+
+G. ROBOT CHECKER on a simulated robot
+   |leftMotors({ -9, 10 })                    
+   |rightMotors({ 18, -19 })
+
+H. STICK MATH against LemLib's own code
+   compared 260100 pairs, mismatches 0
+
+I. ROBOT TEST: every page and button, on a pretend Brain and controller
+   MOTOR_POWER 0
+   PASS starts on page 1 and shows the battery
+   PASS low battery and no controller are called out
+   PASS page 2 lists what is left to press
+   PASS page 2 finishes
+   PASS pressing every button moved no motor
+   PASS page 3 lists 7 motors and the radio
+   PASS page 4 without sensors
+   PASS inertial sensor asks to keep still
+   PASS then shows the angle, and other sensors too
+   PASS it is started once, not again and again
+   PASS A starts it again
+   PASS page 5 step 1 gives the signs
+   PASS page 5 step 2 gives left and right
+   PASS page 6 with 0: motors stay off
+   PASS report says what is left to do
+   PASS tap right: page 2
+   PASS tap left: back to page 1
+   PASS tap left on page 1: page 7
+   PASS seven taps go all the way round
+   ALL PASSED
+   MOTOR_POWER 30
+   PASS starts on page 1 and shows the battery
+   PASS low battery and no controller are called out
+   PASS page 2 lists what is left to press
+   PASS page 2 finishes
+   PASS pressing every button moved no motor
+   PASS page 3 lists 7 motors and the radio
+   PASS page 4 without sensors
+   PASS inertial sensor asks to keep still
+   PASS then shows the angle, and other sensors too
+   PASS it is started once, not again and again
+   PASS A starts it again
+   PASS page 5 step 1 gives the signs
+   PASS page 5 step 2 gives left and right
+   PASS page 6: A turns only the picked motor
+   PASS letting go stops it
+   PASS never more than 40
+   PASS stops after 1 second even if held
+   PASS Y turns it the other way
+   PASS controller lost: it stops
+   PASS report is all OK
+   PASS tap right: page 2
+   PASS tap left: back to page 1
+   PASS tap left on page 1: page 7
+   PASS seven taps go all the way round
+   ALL PASSED
+
+J. EVERY PAGE in Chromium, offline, computer and phone size
+   PASS forward
+   PASS back
+   PASS spin
+   PASS one side
+   PASS checker healthy
+   PASS hand roll does not turn robot 0.0
+   PASS Stop ends the hand roll
+   PASS unplugged motor missing from list
+   PASS old result cleared after plugging in
+   PASS one missing motor: side still moves
+   PASS both missing: side dead
+   PASS fighting pair
+   PASS duplicate port warning
+   PASS held key does not restart after Stop
+   PASS leaving the page stops it
+   PASS POWER 0: nothing moves
+   PASS POWER 40 shows 40
+   PASS copied code = sample file 2-tank-motors
+   PASS drives tank1
+   PASS copied code = sample file 4-tank-lemlib
+   PASS drives tank2
+   PASS copied code = sample file 3-arcade-motors
+   PASS drives arcade1
+   PASS copied code = sample file 5-arcade-lemlib
+   PASS drives arcade2
+   PASS my robot's problem: right side fights, left side moves The two right motors are fighting! One pushes forward, one pushes backward, so the wheels stay still. Check the minus signs.
+   PASS checker shows the fix
+   PASS one flipped sign fixes it
+   PASS 25 random breakdowns all repaired from the clues 25
+   PASS five missions
+   PASS every repair path reaches an answer 44 paths, 23 screens
+   PASS accepts -11, -12
+   PASS accepts  - 11 ,-12
+   PASS accepts pros::MotorGroup rightMotors({9, 10});
+   PASS accepts pros::MotorGroup  rightMotors( { 9,10 } ) ;
+   PASS accepts pros::MotorGroup rightMotors({9, 10}, pros::MotorGearset::green);
+   PASS accepts leftMotors.move(leftY);
+   PASS accepts chassis.tank(leftY, rightY);
+   PASS accepts -11, 12
+   PASS rejects 11, 12 -> Both motors are flipped. Each number needs its own minus.
+   PASS rejects -11 -12 -> Put a comma between the two numbers.
+   PASS rejects -12 -> Use the two port numbers, 11 and 12.
+   PASS rejects pros::MotorGrouprightMotors({9,10}); -> So close! Put a space between MotorGroup and the name.
+   PASS rejects pros::MotorGroup rightMotors({9, 10}) -> Every instruction ends with a semicolon ;
+   PASS rejects pros::MotorGroup rightMotors({10, 9, 9}); -> Check the numbers: 9, then a comma, then 10.
+   PASS rejects pros::MotorGroup rightmotors({9, 10}); -> The name should be rightMotors, with a capital M.
+   PASS rejects pros::MotorGroup rightMotors({-9, 10}); -> These motors are not flipped, so no minus.
+   PASS rejects leftMotors.move(lefty); -> Put leftY inside the round brackets. The Y is a capital.
+   PASS rejects leftMotors move(leftY); -> Use a dot and the word move.
+   PASS rejects chassis.tank(rightY, leftY); -> Left comes first. This way your sticks would be swapped.
+   PASS rejects chassis.tank(leftY rightY); -> Put leftY and rightY in the round brackets with a comma between them.
+   PASS rejects -11, -12 -> Still the same sign on both, so they still fight. Change only one.
+   PASS rejects 11, 12 -> That is the broken one. Both have the same sign, so they fight.
+   PASS rejects 11, -12 -> They stop fighting, but the side drives backward. Look at the roll test again.
+   PASS setup step 1 Step 1 of 6: Install VS Code
+   PASS setup step 2 Step 2 of 6: Turn off AI suggestions
+   PASS setup step 3 Step 3 of 6: Add PROS
+   PASS setup step 4 Step 4 of 6: Let PROS install its tools
+   PASS setup step 5 Step 5 of 6: Open the ready-made project
+   PASS setup step 6 Step 6 of 6: Press Build
+   PASS check step 1 Step 1 of 12: Make it safe
+   PASS check step 2 Step 2 of 12: Follow the drive cables
+   PASS check step 3 Step 3 of 12: Turn on and connect
+   PASS check step 4 Step 4 of 12: Load the Robot Test
+   PASS check step 5 Step 5 of 12: Run it
+   PASS check step 6 Step 6 of 12: Page 1: the Brain
+   PASS check step 7 Step 7 of 12: Page 2: the controller
+   PASS check step 8 Step 8 of 12: Page 3: the ports
+   PASS check step 9 Step 9 of 12: Page 4: the sensors
+   PASS check step 10 Step 10 of 12: Page 5: the roll test
+   PASS check step 11 Step 11 of 12: Write down what it says
+   PASS check step 12 Step 12 of 12: Page 6: one motor at a time
+   PASS drive step 1 Step 1 of 5: Put in the drive code
+   PASS drive step 2 Step 2 of 5: Type in your numbers
+   PASS drive step 3 Step 3 of 5: Send it with POWER at 0
+   PASS drive step 4 Step 4 of 5: First drive, wheels in the air
+   PASS drive step 5 Step 5 of 5: Drive on the floor
+   PASS arm step 1 Step 1 of 6: Check the string
+   PASS arm step 2 Step 2 of 6: Find the lift and claw ports
+   PASS arm step 3 Step 3 of 6: Find the lift signs
+   PASS arm step 4 Step 4 of 6: Put in the whole-robot code
+   PASS arm step 5 Step 5 of 6: Try the claw first
+   PASS arm step 6 Step 6 of 6: Try the lift, a little at a time
+   PASS auto step 1 Step 1 of 6: Measure your robot
+   PASS auto step 2 Step 2 of 6: Does it know where it is?
+   PASS auto step 3 Step 3 of 6: Make the moves exact
+   PASS auto step 4 Step 4 of 6: Your first real move
+   PASS auto step 5 Step 5 of 6: Try your idea on the practice field
+   PASS auto step 6 Step 6 of 6: Try it on your robot
+   PASS path ends at the score page
+   PASS path shows all done 1. Play 5 of 5 ✓ 2. Computer 6 of 6 ✓ 3. Test the robot 12 of 12 ✓ 4. Drive it 5 of 5 ✓ 5. Lift and claw 6 of 6 ✓ 6. Drives itself 6 of 6 ✓ 7. Score more Road to 100
+   PASS copies the whole-robot sample
+   PASS lift stops at LIFT_TOP
+   PASS lift holds
+   PASS lift comes down
+   PASS claw closes
+   PASS lift motors fighting
+   PASS wizard copies the tank sample
+   PASS my robot plan
+   PASS practice robot unchanged
+   PASS port 11 warning
+   PASS my robot duplicate caught
+   PASS plan shows inside the drive step
+   PASS answers survive refresh
+   PASS pictures load 6
+   PASS every lift path reaches an answer 13 paths, 11 answers
+   PASS lift guide title
+   PASS dead-side guide comes back
+   PASS field: no moves yet
+   PASS field: bad line is named Line 2: Almost! Write it exactly like this: chassis.moveToPoint
+   PASS field: missing semicolon
+   PASS field: first goal
+   PASS field: bump is explained
+   PASS field: buttons add a line
+   PASS field: tapping the middle gives 0, 0 This spot is x 0, y 0.
+   PASS field: Drive here adds a line
+   PASS field: copy marks what he must build
+   PASS score: ten yellow pins and parked is 108
+   PASS all LemLib commands listed 30
+   PASS copies 10-where-am-i
+   PASS copies 11-tune-my-moves
+   PASS copies 12-autonomous-practice
+   PASS load page copies the command
+   PASS test step copies the same command
+   PASS guide shows the real controller screen
+   PASS copies the Robot Test
+   PASS ready-made project holds the Robot Test
+   PASS view lab 328 words, 1394 px tall
+   PASS opens at the top: lab
+   PASS view bench 448 words, 1870 px tall
+   PASS opens at the top: bench
+   PASS view fix 207 words, 900 px tall
+   PASS opens at the top: fix
+   PASS view setup 255 words, 1528 px tall
+   PASS opens at the top: setup
+   PASS view check 632 words, 2688 px tall
+   PASS opens at the top: check
+   PASS view drive 288 words, 1687 px tall
+   PASS opens at the top: drive
+   PASS view arm 389 words, 2213 px tall
+   PASS opens at the top: arm
+   PASS view mine 632 words, 2688 px tall
+   PASS view type 299 words, 1759 px tall
+   PASS opens at the top: type
+   PASS view yours 496 words, 1551 px tall
+   PASS opens at the top: yours
+   PASS view words 496 words, 1551 px tall
+   PASS view rules 270 words, 900 px tall
+   PASS opens at the top: rules
+   PASS view auto 289 words, 1622 px tall
+   PASS opens at the top: auto
+   PASS view field 429 words, 1666 px tall
+   PASS opens at the top: field
+   PASS view score 571 words, 1584 px tall
+   PASS opens at the top: score
+   PASS view lemlib 701 words, 3622 px tall
+   PASS opens at the top: lemlib
+   PASS view liftfix 226 words, 900 px tall
+   PASS opens at the top: liftfix
+   PASS view load 321 words, 1225 px tall
+   PASS opens at the top: load
+   PASS links inside the page work set()
+   PASS live view healthy
+   PASS doctor names the stuck side The Doctor found 1 thing to fix. Start at the top. Battery: 88%.
+   PASS live view reads real PROS packets: checker The roll test is running. Roll the robot forward by hand and
+   PASS live view reads real PROS packets: fight Let go of the sticks! Ports 18 and 19 push hard but don't tu
+   PASS live view reads real PROS packets: doctor The Doctor found 3 things to fix. Start at the top. Battery:
+   PASS live view fits a phone
+   PASS phone: no sideways scroll on any page or step []
+   PASS phone: touch drives and letting go stops 119
+   PASS no page errors []
+   ALL PASSED 0

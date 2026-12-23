@@ -1,0 +1,54 @@
+FOR PARENTS AND COACHES
+
+HE CAN DO ALONE
+  Everything in the browser: drive, break and fix the practice robot, typing practice.
+  Installing VS Code and building code (he may need you for permission pop-ups).
+
+HE NEEDS AN ADULT FOR
+  Every lift test. Clear the string first, start with the lift down, keep hands and faces
+  away, and raise LIFT_TOP a little at a time. The code can't feel a string pulled too tight.
+  Moving the lift string away from the drive shaft. Do this before any driving.
+  Anything on the real robot. The lift must be down and tied or pinned first.
+  Battery unplugged before anyone touches cables, gears or wheels.
+  The rolling test, and the first powered test on a wide, stable stand.
+  If the robot wobbles, grinds or gets hot, stop.
+
+TEST DAY
+  Plan about an hour. Print TEST-DAY.pdf. You read a step, he does it, and you both look at
+  the Brain. Pages 1 to 5 need no motor power. Page 6 turns one motor, slowly, for one second
+  at most, and only while he holds the button.
+
+ABOUT 100 POINTS IN AUTONOMOUS
+  Nobody can promise it. In a match, autonomous lasts 15 seconds and a robot may hold one pin
+  and one cup at a time, so 100 is not realistic there. In the 60-second Autonomous Coding
+  Skills run it is possible, but it is a top score. On one list of 77 high school teams
+  (Penguin Robotics, British Columbia, seen 22 December 2026) one team had 100 or more and
+  39 had 0. A good first target is 8, then 18. The "Score more" page shows the steps.
+
+THE ROBOT DOCTOR HAS LIMITS
+  It sees the battery, controller, ports, cables, heat, wrong signs, stuck or loose motors and
+  a weak or crooked lift. It can't see a slipping string, a loose screw, a wrong cartridge
+  or a robot that is too big. The page has an eye check for those.
+
+THE ROBOT DRIVING ITSELF
+  Use a clear floor, keep the lift down for the first moves, and have someone ready to press B.
+
+NOT CHECKED YET
+  His real robot. The photo shows cables in ports 9, 10, 18, 19 and 21, and port 11
+  crossed out. It doesn't show where the cables go. Gears, cartridges, wheel size and
+  the reason one side doesn't move are not confirmed.
+  Before driving: mount the Brain firmly. It looked loose in the photo.
+  The sample code was built, and tested on a simulated robot, but not on a real Brain.
+  The practice field uses a pretend robot. His robot will need its own numbers and testing.
+
+COMPETITION RULES
+  The Student-Centered Policy lets AI teach code but not write the team's code.
+  This sample code and the Robot Doctor were made with AI, so they are outside sources. Anything he keeps must be
+  adapted, tested, understood and credited. Adults may explain, but not type his code.
+  Policy: https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy
+
+CREDITS
+  practice-bot contains the PROS 4.2.3 kernel (Mozilla Public License 2.0, source at
+  https://github.com/purduesigbots/pros) and LemLib 0.5.6 (MIT License).
+  PROS by Purdue ACM SIGBots. LemLib by Liam Teale and contributors (MIT License),
+  including the setup photos and track width drawing. Motor light guide: VEX Library.

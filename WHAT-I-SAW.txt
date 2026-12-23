@@ -1,0 +1,32 @@
+WHAT THE VIDEO SHOWS (IMG_8764, first 18 seconds)
+
+The green-gear side has seven gears in a row:
+
+  wheel   GREEN   wheel   red   RED      red   wheel
+          back                  front
+          motor                 motor
+
+Gears that touch always turn opposite ways. Count from the back motor to the front motor:
+three steps. So those two motors must turn OPPOSITE ways to push the wheels the same way.
+In code, one needs a minus sign and the other doesn't.
+
+If both have the same sign, they fight and the wheels stay still. That matches what you saw:
+  From the Brain, you run one motor at a time: it works.
+  With the controller, both run together: stuck.
+
+This is the most likely cause. The video doesn't show the wheels being driven or the code,
+so prove it with the one-cable test in "Fix a dead side".
+
+FIX THIS TOO: a dark string comes down from the lift to the front drive shaft on that side.
+It can wrap around the shaft and jam the wheels or pull the lift.
+
+NOT CERTAIN: I read which gears the motors turn from the long silver shafts. Check with your hands,
+battery unplugged.
+
+THE TWO NEWER VIDEOS (IMG_8773 and IMG_8774)
+  The lift reaches above a tall stack of pins and cups. That is a real strength.
+  His hand was raising the lift, and the battery was low. It moved easily.
+    Good news: it slides well. Still to fix: the motors must lift it. Use "Fix the lift".
+  A cable hangs loose near the claw. Check that the claw motor is plugged in, and tie it down.
+  The robot is very tall with the lift up. Measure it: 50 inches is the limit.
+  I did not see it drive, pick up a pin, or place one, so I can't judge those yet.

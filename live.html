@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Robot Doctor</title>
+<meta name="claude:search" content="Robot Doctor for a V5 robot. Connects to the Brain by USB in Chrome or Edge, finds faults by itself (battery, cables, wrong signs, jammed or loose motors, weak lift) and lists the fix steps in plain words, with live bars for every motor. Has pretend robots to practice on. Read-only monitor, diagnostics, serial viewer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15171c,#f2f3f5);--soft:light-dark(#555b66,#b3b9c4);--pane:light-dark(#f1f2f4,#1f2229);--line:light-dark(#c9cdd4,#3a3f49);--L:light-dark(#c8201f,#ff7b72);--R:light-dark(#1550c4,#7fb0ff);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,Verdana,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px 16px 50px}h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:10px 0}h2{font-size:24px;margin:30px 0 8px}p,ol{max-width:68ch}a{color:var(--R)}
+button{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:inherit;padding:6px 14px;cursor:pointer}button.go{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#msg{background:var(--sun);color:#15171c;border-radius:8px;padding:14px 18px;margin:16px 0;font-size:19px;font-weight:600;min-height:86px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.c{background:var(--pane);border-radius:10px;padding:14px;border:3px solid transparent}.c.bad{border-color:var(--L)}.c h3{margin:0;font-size:20px}
+.b{position:relative;height:16px;background:var(--line);border-radius:8px;margin:4px 0 10px;overflow:hidden}.b i{position:absolute;top:0;bottom:0;background:var(--R)}.b::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}.lab{display:flex;justify-content:space-between;font-size:15px}
+code,pre{font-family:Consolas,monospace;background:var(--pane);border-radius:6px;padding:2px 6px}pre{padding:12px;overflow-x:auto}
+
+#list{display:grid;gap:14px;margin:16px 0}.p{border:3px solid var(--L);border-radius:12px;padding:16px 20px}.p:first-child{background:var(--pane)}.p h3{margin:0 0 6px;font-size:22px;line-height:1.25}.p ol{margin:0;padding-left:22px}.p small{color:var(--soft)}.fine{border:3px solid light-dark(#0b7a3b,#5fd38d);border-radius:12px;padding:16px 20px}
+select{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:inherit;padding:6px 10px;max-width:100%}.eye label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.eye input{width:24px;height:24px;flex:none}[hidden]{display:none!important}
+</style></head><body><main>
+<a href="index.html">Back to the drive lab</a>
+<h1>Robot Doctor</h1><p>Plug in the robot. The Doctor watches every motor, finds what looks wrong, and tells you what to do first. It only listens. It can't move the robot.</p>
+<div class="row"><button class="go" id="con">Connect to the Brain</button><button id="off">Stop</button><label class="row">Practice on a pretend robot <select id="demo"><option value="">Pick one</option><option value="ok">Healthy robot</option><option value="sign">One side is stuck</option><option value="cable">A cable is out</option><option value="lift">The lift is weak</option><option value="bat">Three things wrong</option></select></label><button id="rep" hidden>Copy a report</button></div>
+<div id="msg" role="status">Try a pretend robot first, or connect the real one.</div><div id="list"></div><h2 id="mh" hidden>Every motor, live</h2><div id="cards"></div>
+<h2>How to connect</h2><ol><li>Open the lab from the ZIP in <b>Chrome</b> or <b>Edge</b> on a computer. Safari and Firefox can't do this.</li><li>Copy the <b>9-robot-doctor</b> program: <button id="cp">Copy it</button> Paste it into main.cpp in practice-bot. Type in your ports in both places. Build and send it like before. Leave every POWER at 0 for the first check.</li><li>Run it on the Brain. The Brain screen shows the Doctor's list too, even with no computer.</li><li>Plug in the USB cable. Close VEXcode and any PROS terminal. Press Connect and pick the VEX Brain. If two show up, pick <b>User Port</b>. Nothing after 4 seconds? Press Stop, Connect, and pick the other one.</li></ol>
+<h2>A full check, in this order</h2><ol><li><b>Just plugged in.</b> The Doctor checks the battery, controller, ports, cables and heat.</li><li><b>Roll the robot by hand</b>, forward and back. It checks the minus signs and looks for loose gears.</li><li><b>Wheels in the air, POWER 40.</b> It looks for stuck motors and a slow side.</li><li><b>Lift, LIFT_POWER 40.</b> It looks for a weak lift and a crooked lift.</li></ol>
+<h2>What the Doctor can't feel</h2><p>It only knows what the motors and the Brain tell it. So do this one-minute check with your own eyes, battery unplugged.</p><div class="eye" id="eye"></div>
+<h2>Put it in your own program</h2><p>Copy <code>doctor.hpp</code> from practice-bot/include into your project's include folder. Then add two lines. Use your own ports.</p><pre>#include "doctor.hpp"                                    // at the top
+doctor::start({-9, 10}, {18, -19}, {7, -8}, {17});       // inside initialize()</pre><p>It's a practice tool made with AI. Take both lines out before a competition.</p>
+<p><b>Stay safe:</b> once POWER is above 0, the wheels and the lift can move. An adult puts the robot on a wide, stable stand with every wheel off the ground, and keeps the USB cable away from wheels and gears.</p>
+<p>Page won't connect? In the PROS terminal type <code>pros terminal</code>. You'll see the same numbers as text.</p>
+<script src="code.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i); let M = {}, demo = '', D = null, bat = -1, port = null, reader = null, last = 0, stopping = false;
+let shown = ''; const say = t => { if ($('msg').textContent !== t) $('msg').textContent = t };
+// PROS packs text as COBS packets that end in 0 and start with "sout".
+function cobs(p) { const o = []; let i = 0; while (i < p.length) { const n = p[i++]; if (!n || i + n - 1 > p.length) return null; for (let k = 1; k < n; k++) o.push(p[i++]); if (n < 255 && i < p.length) o.push(0) } return o }
+let pack = [], text = '';
+function bytes(a) {
+  for (const b of a) {
+    if (b) { pack.push(b); if (pack.length > 4000) pack = []; continue }
+    const d = cobs(pack); pack = []; if (!d || String.fromCharCode(...d.slice(0, 4)) !== 'sout') continue;
+    text += String.fromCharCode(...d.slice(4)); const l = text.split('\n'); text = l.pop(); l.forEach(line);
+  }
+}
+function line(s) {
+  const c = s.trim().split(' '), now = performance.now();
+  if (c[0] === 'D') { const l = c.slice(1).map(x => x.split(':').map(Number)); if (l.every(x => x.length === 3 && FIX[x[0]])) { D = { l, t: now }; last = now } return }
+  const n = c.slice(1).map(Number); if (n.some(Number.isNaN)) return;
+  if (c[0] === 'B' && n.length === 1) { bat = n[0]; last = now; return }
+  if (c[0] === 'C' && n.length === 3) M[n[0]] = { kind: 'C', turned: n[1], rolled: n[2], t: now };
+  else if (c[0] === 'M' && n.length === 4) { const o = M[n[0]], stuck = Math.abs(n[1]) > 1500 && Math.abs(n[2]) < 5; M[n[0]] = { kind: 'M', mv: n[1], rpm: n[2], ma: n[3], since: stuck ? (o && o.since) || now : 0, t: now } }
+  else return; last = now;
+}
+// What each number from the Doctor means: [title, steps]. a and b are ports.
+const FIX = {
+  1: () => ['The battery is almost empty', ['Stop testing. A weak battery makes good parts look broken.', 'Charge it all the way, then check again.']],
+  2: () => ['The battery is low', ['Charge it before you test the lift or tune a move.']],
+  3: () => ['The controller is not connected', ['Turn the controller on and wait a moment.', 'Check the radio cable on the Brain. Tug it gently.', 'Still no? Join the controller to the Brain with a Smart Cable until they connect.']],
+  4: a => [`Port ${a} is in the code twice`, ['Two motors can\'t share a port.', 'Look at the Brain and find the real port of the second motor. Change that number in the code.']],
+  5: a => [`No motor in port ${a}`, ['Battery unplugged. Push the cable in at both ends until it clicks.', `Follow the cable. Is it really in port ${a}? If not, change the number in the code.`, 'Still missing? Try a cable that works on another motor, then another port.']],
+  6: a => [`Port ${a} has something else in it, not a motor`, ['Follow the cable and see what it is.', 'Change the number in the code to the real port of the motor.']],
+  7: a => [`The motor in port ${a} is hot`, ['Stop and let it rest for about 10 minutes. A hot motor makes itself weaker.', 'Then find out why: something rubs, it pushes too long, or it fights another motor.']],
+  8: (a, b) => [`Ports ${a} and ${b} pull against each other`, [`In your code, change the sign of only <b>one</b> of them: ${a} or ${b}.`, 'Send the program again and roll the robot by hand. This problem goes away when it is fixed.', 'Whole side goes backward after that? Flip <b>both</b> signs.']],
+  9: (a, b) => [`Ports ${a} and ${b} push, but nothing turns`, ['Let go of the sticks and stop the program. They get hot fast.', 'Set POWER back to 0. Then roll the robot, or move the lift shaft, by hand. If one sign is wrong, the Doctor will name it.', 'No sign problem? Then something is jammed. Look for string on a shaft, a bent part or a tight screw.']],
+  10: a => [`Port ${a} pushes, but doesn't turn`, ['Let go and stop the program.', 'Battery unplugged: turn it gently by hand. Look for string, a bent shaft or a gear that rubs.', 'Its partner motor may be missing. Fix that one first.']],
+  11: a => [`Port ${a} turns, but its partner stays still`, ['Battery unplugged. Look at the partner motor on the same side.', 'Is its shaft all the way in? Is the gear tight on the shaft? Is there a square insert in the gear?', 'Fix it, then roll the robot again.']],
+  12: a => [`The cable in port ${a} cut out for a moment`, ['Swap that cable for another one.', 'Tie it down so nothing pulls on it.', 'Start the program again to clear this.']],
+  13: () => ['The lift is slow or weak', ['Charge the battery first.', 'Slide it by hand, battery unplugged. Does it scrape?', 'Slides fine? Add rubber bands that pull it up, or use stronger (red) cartridges.', 'The <a href="index.html#liftfix">Fix the lift</a> guide goes step by step.']],
+  14: (a, b) => [`The lift is crooked: port ${a} is ahead of port ${b}`, ['Stop. A crooked lift can jam.', 'Lift down, battery unplugged. Make both strings the same length and just as tight.']],
+  15: () => ['One side of the drive is slower, so it curves', ['Turn the wheels by hand, battery unplugged. Which side is harder to turn?', 'Loosen what rubs. Leave a tiny gap between wheels, gears and metal.', 'Do all drive motors have the same cartridge color?']],
+  16: () => ['You push the stick, but no motor gets power', ['Look at the top of your code. Is <code>POWER</code> still 0?', 'Is the newest program the one that is running?', 'Is there a line that moves the left side, and one that moves the right side?']],
+  17: a => [`There is a motor in port ${a} that the code doesn't use`, ['Is it a drive, lift or claw motor? Then its port number in the code is wrong.', 'Not needed right now? Then you can ignore this.']] };
+const bar = v => { v = Math.max(-1, Math.min(1, v)); return `<div class="b"><i style="left:${v < 0 ? 50 + v * 50 : 50}%;width:${Math.abs(v) * 50}%"></i></div>` };
+function draw() {
+  const now = performance.now(); for (const p in M) if (now - M[p].t > 1500) delete M[p];
+  const L = Object.entries(M), bad = L.filter(([, m]) => m.kind === 'M' && m.since && now - m.since > 500);
+  $('cards').innerHTML = L.map(([p, m]) => m.kind === 'C'
+    ? `<div class="c"><h3>Port ${+p}</h3><div class="lab"><span>Turned</span><span>${m.turned}°</span></div>${bar(m.turned / 720)}<b>${Math.abs(m.rolled) > 30 ? 'type ' + (m.rolled < 0 ? '-' : '') + +p : 'did not turn'}</b></div>`
+    : `<div class="c ${bad.some(b => b[0] === p) ? 'bad' : ''}"><h3>Port ${+p}</h3><div class="lab"><span>Push</span><span>${(m.mv / 1000).toFixed(1)} volts</span></div>${bar(m.mv / 12000)}<div class="lab"><span>Speed</span><span>${m.rpm} rpm</span></div>${bar(m.rpm / 200)}<div class="lab"><span>Effort</span><span>${(m.ma / 1000).toFixed(1)} amps</span></div></div>`).join('');
+  $('mh').hidden = !L.length; $('rep').hidden = !D;
+  if (D && now - D.t > 1500) D = null;
+  const key = D ? JSON.stringify(D.l) : ''; if (key !== shown) { shown = key; $('list').innerHTML = !D ? '' : !D.l.length ? '<div class="fine"><b>Nothing wrong seen so far.</b> Keep going with the full check below. Some problems only show up when the robot moves.</div>' : D.l.map((x, i) => { const f = FIX[x[0]](x[1], x[2]); return `<div class="p">${i ? '' : '<small>Fix this one first</small>'}<h3>${f[0]}</h3><ol>${f[1].map(t => `<li>${t}</li>`).join('')}</ol></div>` }).join('') }
+  if (D) return say((D.l.length ? `The Doctor found ${D.l.length} thing${D.l.length > 1 ? 's' : ''} to fix. Start at the top.` : 'All clear so far.') + (bat >= 0 ? ` Battery: ${bat}%.` : ''));
+  if (bad.length > 1) say(`Let go of the sticks! Ports ${bad.map(b => +b[0]).join(' and ')} push hard but don't turn. If they are on the same side, they are probably fighting. Flip the sign of only one of them. If the signs are right, something is jammed.`);
+  else if (bad.length) say(`Let go of the sticks! Port ${+bad[0][0]} pushes hard but doesn't turn. It may be jammed.`);
+  else if (L.length && L[0][1].kind === 'C') say('The roll test is running. Roll the robot forward by hand and watch the bars.');
+  else if (L.some(([, m]) => Math.abs(m.mv) > 1500)) say('Motors are pushing and turning. A motor at 0 volts is not being told to move by the code.');
+  else if (L.length) say('Connected. Push a stick gently.');
+  else if (port && now - last > 4000) say('Connected, but no numbers yet. Is the right program running? If it is, press Stop, then Connect, and pick the other port.');
+}
+setInterval(() => {
+  if (demo) { const w = demo !== 'bat' && Math.sin(performance.now() / 1400) > -.4 ? 1 : 0, j = () => Math.round(Math.random() * 4 - 2), P = { ok: ['D', 92], sign: ['D 9:18:19', 88], cable: ['D 5:19:0', 90], lift: ['D 13:0:0', 71], bat: ['D 1:0:0 3:0:0 5:8:0', 14] }[demo];
+    line(P[0]); line('B ' + P[1]);
+    [[9, -1], [10, 1], [18, 1], [19, demo === 'sign' ? 1 : -1]].forEach(([p, s]) => { if (demo === 'cable' && p === 19) return; const x = demo === 'sign' && p > 10; line(`M ${p} ${w * s * 6000} ${x ? 0 : w * s * 100 + j()} ${w * (x ? 2400 : 400)}`) });
+    [[7, 1], [8, -1]].forEach(([p, s]) => { if (demo === 'bat' && p === 8) return; line(`M ${p} ${s * (demo === 'lift' ? 3780 : 0)} ${s * (demo === 'lift' ? 12 : 0)} ${demo === 'lift' ? 2100 : 0}`) }) }
+  draw();
+}, 100);
+async function stop() { demo = ''; D = null; bat = -1; stopping = true; try { if (reader) await reader.cancel() } catch {} M = {}; pack = []; text = ''; say('Stopped.') }
+$('demo').onchange = async e => { const v = e.target.value; await stop(); demo = v }; $('off').onclick = () => { $('demo').value = ''; stop() };
+const put = async (b, t) => { const o = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied' } catch { b.textContent = 'Could not copy' } setTimeout(() => b.textContent = o, 2000) };
+$('cp').onclick = e => put(e.target, doctorFile());
+$('rep').onclick = e => D && put(e.target, 'ROBOT DOCTOR REPORT\nBattery: ' + bat + '%\n' + (D.l.length ? D.l.map((x, i) => `${i + 1}. ${FIX[x[0]](x[1], x[2])[0]}`).join('\n') : 'Nothing wrong seen') + '\n\nMotors (port, volts, rpm, amps)\n' + Object.entries(M).filter(([, m]) => m.kind === 'M').map(([p, m]) => `${p}: ${(m.mv / 1000).toFixed(1)}, ${m.rpm}, ${(m.ma / 1000).toFixed(1)}`).join('\n'));
+const EYE = ['The lift string is on its pulleys, tied to the spool, and touches no wheel shaft or gear.', 'Both lift strings are just as tight.', 'Every screw is tight. Wiggle each wheel, gear and tower.', 'Every shaft has a collar or something that stops it from sliding out.', 'Cables are tied down and can\'t get caught in gears or the lift. Look at the loose one near the claw.', 'The Brain and battery can\'t move or fall.', 'The cartridge color in each motor is the color in the code.', 'The robot fits in an 18-inch cube at the start, and is 50 inches or less with the lift all the way up.'];
+let eye = []; try { eye = JSON.parse(localStorage.getItem('lab-eye')) || [] } catch {}
+$('eye').innerHTML = EYE.map((t, i) => `<label><input type="checkbox" data-e="${i}" ${eye.includes(i) ? 'checked' : ''}><span>${t}</span></label>`).join('') + '<button id="ec" style="margin-top:10px">Clear the ticks</button>';
+$('eye').onchange = () => { eye = [...document.querySelectorAll('[data-e]')].filter(x => x.checked).map(x => +x.dataset.e); try { localStorage.setItem('lab-eye', JSON.stringify(eye)) } catch {} };
+$('ec').onclick = () => { document.querySelectorAll('[data-e]').forEach(x => x.checked = false); $('eye').onchange() };
+$('con').onclick = async () => {
+  await stop();
+  if (!navigator.serial) return say('This browser can\'t use the USB cable. Open live.html from the ZIP in Chrome or Edge on a computer.');
+  try { port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x2888 }] }); await port.open({ baudRate: 115200 }) }
+  catch (e) { port = null; return say(e.name === 'NotFoundError' ? 'No Brain was picked. Is it on, and is the cable plugged in?' : e.name === 'SecurityError' ? 'The online page isn\'t allowed to use USB. Open live.html from the ZIP in Chrome or Edge.' : 'That port is busy. Close VEXcode and the PROS terminal, then try again.') }
+  stopping = false; last = performance.now(); say('Connected. Waiting for numbers...');
+  try { reader = port.readable.getReader(); for (;;) { const { value, done } = await reader.read(); if (done) break; bytes(value) } } catch {}
+  try { reader.releaseLock(); await port.close() } catch {}
+  reader = null; port = null; if (!stopping) say('The cable came out. Plug it in and press Connect.');
+};
+}
+</script></main></body></html>

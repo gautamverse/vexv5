@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+practice-bot/bin/
+practice-bot/.d/
+practice-bot/.cache/
+practice-bot/.vscode/
+practice-bot/compile_commands.json
