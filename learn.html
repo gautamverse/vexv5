@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Learn C++ and LemLib</title>
+<meta name="claude:search" content="Interactive C++ course for kids building a VEX V5 robot. 32 short lessons: guess, run, change, check. Code runs one line at a time with variables shown as boxes, a Brain screen and a small robot that moves. Covers C++ basics, PROS motors, sticks and buttons, and LemLib moves and tuning. Second part explains every line and word of the practice programs, with a quiz. White page with red left side and blue right side; programming tutorial.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* Left is always red, right is always blue: sticks, wheels, code, ports. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161a);--ink:light-dark(#15171c,#f2f3f5);--soft:light-dark(#555b66,#b3b9c4);--line:light-dark(#d5d8de,#3a3f49);--pane:light-dark(#f1f2f4,#1f2229);--L:light-dark(#c8201f,#ff7b72);--R:light-dark(#1550c4,#7fb0ff);--ok:light-dark(#0b7a3b,#5fd38d);--tile:light-dark(#a9adb3,#4b5059);--tile2:light-dark(#8e939b,#3a3f48);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,Verdana,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,4vw,52px) max(4vw,16px)}section>*,header>*{max-width:1200px;margin-inline:auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0}h2{font-size:clamp(25px,3.6vw,36px);line-height:1.1;margin:0 auto 10px}h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}section>p{margin-inline:auto;max-width:1200px}a{color:var(--R)}
+code,pre,.mono{font-family:"JetBrains Mono",Consolas,monospace}code{background:var(--pane);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere;font-size:.92em}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button,select{min-height:44px;border:2px solid var(--ink);background:var(--bg);border-radius:8px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.l{color:var(--L)}.r{color:var(--R)}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.scroll{overflow-x:auto}small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+section>h3{margin-inline:auto}#count{display:block}pre{overflow-x:auto;max-width:100%}
+.cm{padding:8px 14px 2px;font:14px/1.5 "JetBrains Mono",Consolas,monospace;color:var(--soft);white-space:pre}
+.brain{background:#0c0d10;color:#8fe3ff;border:8px solid #2b2e35;border-radius:10px;padding:14px;margin:0;font-size:15px;overflow-x:auto;min-height:170px}.step pre.brain{background:#0c0d10}
+
+[hidden]{display:none!important}header{padding-block:22px 0}.top{justify-content:space-between}.tab{margin-top:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}.tab button{flex:1;max-width:320px;font-weight:600}
+section{padding-block:20px 44px}
+.go2{background:var(--sun)!important;color:#15171c!important;border-color:#15171c!important;font-weight:700}
+#map{display:grid;gap:8px;margin-bottom:20px}.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grp b{width:110px;font-size:15px}.grp button{min-height:40px;width:44px;padding:0;font-weight:600}.grp button.done{border-color:var(--ok);color:var(--ok)}.grp button[aria-current]{background:var(--sun);color:#15171c;border-color:#15171c}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#lt{margin:0 0 8px}.st{margin-top:20px}.st>h3{display:flex;gap:10px;align-items:baseline}.st>h3 i{font-style:normal;color:var(--soft);font-size:15px;font-weight:400}
+#gopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#gopts button{text-align:left}#gopts .yes{border-color:var(--ok);color:var(--ok);font-weight:600}#gopts .no{border-color:var(--L);color:var(--L)}
+.ed{border:2px solid var(--ink);border-radius:8px;background:var(--pane);overflow:hidden;font:14px/26px "JetBrains Mono",Consolas,monospace;margin:10px 0}
+.ed textarea{display:block;border:0;background:none;color:inherit;font:inherit;padding:10px 12px 10px 0;margin-left:46px;width:calc(100% - 46px);resize:none;white-space:pre;overflow:auto;outline-offset:-3px}
+.edin{position:relative}.nums{position:absolute;left:0;top:10px;width:36px;text-align:right;color:var(--soft);user-select:none;white-space:pre;pointer-events:none}
+#view{list-style:none;margin:0;padding:10px 0;overflow-x:auto;cursor:text}#view li{display:flex;width:max-content;min-width:100%;padding-right:12px;white-space:pre}#view li span{width:36px;flex:none;text-align:right;margin-right:10px;color:var(--soft)}#view li.on{background:var(--sun);color:#15171c}#view li.on span{color:#15171c}#view li.bad{background:#c8201f;color:#fff}#view li.bad span{color:#fff}
+#now{background:var(--sun);color:#15171c;border-radius:8px;padding:12px 16px;min-height:76px;max-width:none;margin:6px 0 0}#now.bad{background:#c8201f;color:#fff}#now.win{background:#0b7a3b;color:#fff}
+#boxes{display:flex;flex-wrap:wrap;gap:12px;min-height:74px;align-items:flex-start}.bx{border:3px solid var(--ink);border-radius:6px;text-align:center;min-width:78px;background:var(--bg)}.bx b{display:block;font:700 20px/1.6 "JetBrains Mono",monospace;padding:2px 10px}.bx small{display:block;border-top:1px solid var(--line);padding:2px 8px;color:var(--ink)}.bx.hot{background:var(--sun);color:#15171c}.bx.hot small{color:#15171c}.bx.lock{border-style:double;border-width:6px}
+#floor{width:100%;max-width:400px;display:block;border-radius:10px;background:var(--tile2)}#graph{width:100%;max-width:440px;display:block;background:var(--pane);border-radius:8px;margin-top:10px}
+.brain{min-height:0}.pads{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:440px}.pads label{font-weight:600;text-align:center}.pads input{width:100%;height:36px}.hold{touch-action:none;user-select:none;min-width:90px}.hold.dn{background:var(--ink);color:var(--bg)}
+.mean{border-top:1px solid var(--line);padding:8px 0;font-size:16px}.mean code{display:block;white-space:pre-wrap;margin-bottom:2px}h4{margin:18px 0 6px;font-size:16px}
+#rl{list-style:none;margin:0;padding:8px 0;background:var(--pane);border-radius:10px;overflow-x:auto;font-size:14px}#rl button{display:block;width:max-content;min-width:100%;text-align:left;border:0;border-radius:0;background:none;min-height:30px;padding:3px 14px;font:14px/1.5 "JetBrains Mono",monospace;white-space:pre}#rl button:hover,#rl button[aria-pressed=true]{background:var(--sun);color:#15171c}#rl .nt{color:var(--soft)}
+#rx{border:2px solid var(--ink);border-radius:10px;padding:16px 18px}@media(min-width:861px){#rx,#side{position:sticky;top:12px}}#chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#chips button{min-height:40px;padding:2px 10px;font:15px "JetBrains Mono",monospace;max-width:100%;overflow-wrap:anywhere}#wm{min-height:3.2em;font-weight:600}
+@media(max-width:860px){#side{margin-top:16px}#boxes{min-height:0}#rl button{white-space:pre-wrap;width:100%;overflow-wrap:anywhere}#rx{position:sticky;top:0;background:var(--bg);z-index:2;max-height:62vh;overflow:auto}#pread .two>div:first-child{order:2}.grp b{width:100%}}
+</style></head><body>
+<header><div class="row top"><h1>Learn C++ and LemLib</h1><a href="index.html">Back to the drive lab</a></div>
+<div class="row tab"><button data-tab="learn">Lessons</button><button data-tab="read">Read real robot code</button></div></header>
+
+<section id="plearn"><div id="map" aria-label="Lessons"></div>
+<div class="two"><div><small id="lc"></small><h2 id="lt"></h2><p id="ls"></p>
+<div class="st"><h3>1. Guess first</h3><p id="gq" style="margin:0"></p><div id="gopts"></div><p id="gwhy" role="status" style="margin:8px 0 0;font-weight:600"></p></div>
+<div class="st"><h3>2. Run it</h3><p id="now" role="status"></p><div class="ed"><div class="edin" id="edin"><div class="nums" id="nums" aria-hidden="true"></div><textarea id="src" aria-label="Code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div><ol id="view" hidden></ol></div>
+<div class="row"><button class="go" id="run">Run</button><button id="step">One line at a time</button><button id="stop">Stop</button><label class="row"><small>Speed</small><select id="pace"><option value="1600">Slow</option><option value="600" selected>Normal</option><option value="60">Fast</option></select></label></div></div>
+<div class="st"><h3>3. Now change it</h3><p id="task"></p><p id="hintt" hidden></p><div class="row"><button id="hint">Give me a hint</button><button id="ans">Show one answer</button><button id="again">Start this lesson over</button></div></div>
+<details style="margin-top:20px"><summary><b>What does each line mean?</b></summary><div id="means" style="margin-top:8px"></div></details>
+<div class="row" style="margin-top:24px"><button id="prev">Back</button><button class="go" id="nextl">Next lesson</button></div></div>
+<div id="side"><div id="scrb"><h4 style="margin-top:0">Brain screen</h4><pre class="brain" id="scr"></pre></div>
+<div id="boxb"><h4>Boxes in memory</h4><div id="boxes"></div></div>
+<div id="bot"><h4>Pretend robot</h4><svg id="floor" viewBox="0 0 150 150" role="img" aria-label="Top view of the pretend robot"></svg><p id="mot" class="mono" style="margin:6px 0;font-size:14px"></p><svg id="graph" viewBox="0 0 220 70" role="img" aria-label="Distance from the start over time"></svg></div>
+<div id="pads"><h4>Controller</h4><div class="pads" id="sticks"><label class="l">Left stick<input type="range" data-ax="LEFT_Y" min="-127" max="127" value="0"></label><label class="r"><span id="rn">Right stick</span><input type="range" data-ax="RIGHT" min="-127" max="127" value="0"></label></div><div class="row" id="holds" style="margin-top:8px"></div></div>
+</div></div></section>
+
+<section id="pread" hidden><p style="margin-bottom:14px">These are the real practice programs for your robot. <b>Tap a line</b> to see what it means. Then tap any word in it.</p>
+<div class="row" style="margin-bottom:14px"><label class="row"><b>Program</b><select id="prog"></select></label><button id="quiz">Quiz me</button></div>
+<div class="two"><div><ol id="rl"></ol></div><div id="rx" aria-live="polite"></div></div></section>
+<footer style="padding:0 max(4vw,16px) 32px"><small>The lessons run on a pretend robot with a small C++ reader made for this page. It knows the C++ used here, not all of C++. For learning only: write your competition code yourself.</small></footer>
+<script src="field.js"></script><script src="code.js"></script><script src="cpp.js"></script><script src="lessons.js"></script><script src="learn.js"></script>
+</body></html>

@@ -1,4 +1,4 @@
-GAUTAMVERSE DRIVE LAB, VERSION 7
+GAUTAMVERSE DRIVE LAB, VERSION 8
 
 1. Unzip this folder first.
      Windows: right-click it, choose Extract All.
@@ -8,6 +8,17 @@ GAUTAMVERSE DRIVE LAB, VERSION 7
      1. Play   2. Computer   3. Check my robot   4. Drive it
      5. Lift and claw   6. Drives itself   7. Score more
    Each page gives you one small step. Stuck? Press "It didn't work".
+
+NEW TO CODE? START WITH learn.html
+  32 short lessons. No robot needed. Each one works the same way:
+     1. Guess    2. Run it    3. Change it
+  Press "One line at a time" to watch the code run slowly. Numbers show up in boxes.
+     Lessons  1 to 16   C++ basics
+     Lessons 17 to 23   Robot code: motors, sticks, buttons, lift
+     Lessons 24 to 32   LemLib: moves, turns, tuning
+  Lesson 19 is the stuck-side problem.
+  Then press "Read real robot code". Tap any line, then any word, to see what it means.
+  Two or three lessons a day is plenty.
 
 TESTING THE REAL ROBOT (with an adult)
   1. Print TEST-DAY.pdf, or open it on a phone.
@@ -30,6 +41,7 @@ LOADING ANY PROGRAM
 
 WHAT'S IN HERE
   index.html      the lab
+  learn.html      learn C++ and LemLib, one small step at a time
   live.html       the Robot Doctor page
   practice-bot    a ready-made robot project. The Robot Test is already inside.
   sample-code     thirteen programs. File 0 is the Robot Test.

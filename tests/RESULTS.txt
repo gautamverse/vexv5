@@ -1,4 +1,4 @@
-TEST RESULTS, 22 December 2026. Final files, version 7.
+TEST RESULTS, 23 December 2026. Final files, version 8.
 
 NOT TESTED: his real robot, Brain, controller, lift or claw; the Doctor over a real USB cable; set-up on a real Windows or Mac computer; loading a program onto a real Brain. Everything below is a build or a simulation.
 
@@ -381,3 +381,183 @@ J. EVERY PAGE in Chromium, offline, computer and phone size
    PASS phone: touch drives and letting go stops 119
    PASS no page errors []
    ALL PASSED 0
+
+K. LEARN PAGE: lessons, mistakes and explanations
+   PASS 1. Make the Brain talk: the starting code runs and is not already the answer
+   PASS 1. Make the Brain talk: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"I am a robot"}
+   PASS 2. One line, then the next: the starting code runs and is not already the answer
+   PASS 2. One line, then the next: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"3","2":"2","3":"1","4":"Go!"}
+   PASS 3. Fix the mistake: the starting code shows its mistake and is not already the answer Line 2 needs a semicolon ; at the end.
+   PASS 3. Fix the mistake: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Ready","2":"Set","3":"Go"}
+   PASS 4. Notes to yourself: the starting code runs and is not already the answer
+   PASS 4. Notes to yourself: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"I run","2":"I do not run"}
+   PASS 5. A box for a number: the starting code runs and is not already the answer
+   PASS 5. A box for a number: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Speed is 90"}
+   PASS 6. Change what is in the box: the starting code runs and is not already the answer
+   PASS 6. Change what is in the box: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Speed is 75"}
+   PASS 7. Different kinds of boxes: the starting code runs and is not already the answer
+   PASS 7. Different kinds of boxes: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"7 motors, 3.25 inch wheels"}
+   PASS 8. Whole number surprise: the starting code runs and is not already the answer
+   PASS 8. Whole number surprise: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"a is 3","2":"b is 3.5"}
+   PASS 9. A box that never changes: the starting code shows its mistake and is not already the answer POWER is const, so it can never change. Take away const, or don't change it.
+   PASS 9. A box that never changes: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"POWER is 100"}
+   PASS 10. If this, then that: the starting code runs and is not already the answer
+   PASS 10. If this, then that: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Charge me!"}
+   PASS 11. Asking good questions: the starting code runs and is not already the answer
+   PASS 11. Asking good questions: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Lift stays"}
+   PASS 12. Do it again: for: the starting code runs and is not already the answer
+   PASS 12. Do it again: for: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Lap 1","2":"Lap 2","3":"Lap 3","4":"Lap 4","5":"Lap 5","6":"Lap 6"}
+   PASS 13. Do it again: while: the starting code runs and is not already the answer
+   PASS 13. Do it again: while: the answer works x 0.0 y 0.0 max 0.0 angle 0 2500ms {"1":"Go!"}
+   PASS 14. A list of numbers: the starting code runs and is not already the answer
+   PASS 14. A list of numbers: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"First: 9","2":"Last: 18","3":"New: 19"}
+   PASS 15. Make your own order: the starting code runs and is not already the answer
+   PASS 15. Make your own order: the answer works x 0.0 y 0.0 max 0.0 angle 0 500ms {"1":"Hip hip...","2":"Hooray!","3":"Bye!"}
+   PASS 16. Functions that take a number: the starting code runs and is not already the answer
+   PASS 16. Functions that take a number: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Half is 80"}
+   PASS 17. Make it move: the starting code runs and is not already the answer
+   PASS 17. Make it move: the answer works x 0.0 y -19.8 max 0.0 angle 0 1630ms {}
+   PASS 18. Make it turn: the starting code runs and is not already the answer
+   PASS 18. Make it turn: the answer works x 0.0 y 0.0 max 0.0 angle -79 1110ms {}
+   PASS 19. The stuck side: the starting code runs and is not already the answer
+   PASS 19. The stuck side: the answer works x 0.0 y 29.7 max 29.7 angle 0 2130ms {}
+   PASS 20. Drive with the sticks: the starting code runs and is not already the answer
+   PASS 20. Drive with the sticks: the answer works x 0.0 y 49.6 max 49.6 angle 0 2500ms {}
+   PASS 21. Buttons and the claw: the starting code runs and is not already the answer
+   PASS 21. Buttons and the claw: the answer works x 0.0 y 0.0 max 0.0 angle 0 2500ms {}
+   PASS 22. A lift that stops by itself: the starting code runs and is not already the answer
+   PASS 22. A lift that stops by itself: the answer works x 0.0 y 0.0 max 0.0 angle 0 9000ms {"1":"Lift 403 of 400   "}
+   PASS 23. The three parts of a program: the starting code runs and is not already the answer
+   PASS 23. The three parts of a program: the answer works x 0.0 y 0.0 max 0.0 angle 0 0ms {"1":"Getting ready","2":"Driving myself","3":"You drive"}
+   PASS 24. What is LemLib?: the starting code runs and is not already the answer
+   PASS 24. What is LemLib?: the answer works x 0.0 y 24.2 max 24.2 angle 0 1720ms {}
+   PASS 25. Drive with LemLib: the starting code runs and is not already the answer
+   PASS 25. Drive with LemLib: the answer works x 0.0 y 64.8 max 64.8 angle 0 2500ms {}
+   PASS 26. Where am I?: the starting code runs and is not already the answer
+   PASS 26. Where am I?: the answer works x 19.8 y 0.0 max 0.0 angle 90 1630ms {"1":"x 19.8  y 0.0  angle 90.0"}
+   PASS 27. Go to a spot: the starting code runs and is not already the answer
+   PASS 27. Go to a spot: the answer works x 24.2 y 24.1 max 24.1 angle 54 1780ms {}
+   PASS 28. Turn to an angle: the starting code runs and is not already the answer
+   PASS 28. Turn to an angle: the answer works x 0.0 y 0.0 max 0.0 angle -183 1470ms {}
+   PASS 29. Wait for the move: the starting code runs and is not already the answer
+   PASS 29. Wait for the move: the answer works x 0.0 y 36.3 max 36.3 angle 0 1700ms {"1":"Claw opens at y = 36"}
+   PASS 30. Slower, and backward: the starting code runs and is not already the answer
+   PASS 30. Slower, and backward: the answer works x 0.0 y -0.3 max 29.7 angle 0 3370ms {}
+   PASS 31. Tuning, or what PID means: the starting code runs and is not already the answer
+   PASS 31. Tuning, or what PID means: the answer works x 0.0 y 24.0 max 24.0 angle 0 1340ms {}
+   PASS 32. Your own route: the starting code runs and is not already the answer
+   PASS 32. Your own route: the answer works x -0.2 y -0.1 max 27.9 angle 292 5140ms {}
+   PASS 272 different lines all have an explanation []
+   PASS mistake: int a = 5 / int b = 6; -> line 1: Line 1 needs a semicolon ; at the end.
+   PASS mistake: int speed = 5; / Speed = 6; -> line 2: I don't know "Speed". Did you mean speed? Big and small letters matter.
+   PASS mistake: int x = 3; / if (x = 3) { x = 4; } -> line 2: One = puts a value in a box. To ask "is it the same?", use two: ==
+   PASS mistake: while (true) { int a = 1; } -> line 1: This loop never rests, so the Brain gets stuck. Add pros::delay(20); inside the loop.
+   PASS mistake: leftMotors.mov(3); -> line 1: leftMotors doesn't know how to "mov". Did you mean move?
+   PASS mistake: leftmotors.move(3); -> line 1: I don't know "leftmotors". Did you mean leftMotors? Big and small letters matter.
+   PASS mistake: Int a = 4; -> line 1: C++ doesn't know "Int". Write int.
+   PASS mistake: for (int i = 0; i < 3; i++) { /  claw.move(1); -> line 2: A { was opened but never closed. Add a } at the end.
+   PASS mistake: const int P = 3; / P = 4; -> line 2: P is const, so it can never change. Take away const, or don't change it.
+   PASS mistake: leftMotors.move(20; -> line 1: Close the bracket with ) on line 1.
+   PASS mistake: int a = 7 / 0; -> line 1: You can't divide by 0.
+   PASS mistake: int my speed = 4; -> line 1: A name can't have a space in it. Try mySpeed.
+   PASS mistake: int a = "hi"; -> line 1: An int box holds a whole number, not words.
+   PASS mistake: if (1 < 2); { } -> line 1: Take away the ; right after the if. It cuts the if in half.
+   PASS mistake: } -> line 1: There is one } too many.
+   PASS mistake: int a = 1; / int a = 2; -> line 2: There is already a box named a. To change it, leave out int: a = ...
+   PASS mistake: chassis.moveToPoint(0, 24); -> line 1: chassis.moveToPoint needs at least 3 things in its brackets, but it has 2.
+   PASS mistake: chassis.moveToPoint(0, 24, {.maxSpeed = 60}); -> line 1: The time number is missing. 1000 means one second.
+   PASS mistake: pros::MotorGroup leftMotors({9, 18}); -> line 1: Those ports are not on the same side of the pretend robot. Left is 9 and 10. Right is 18 and 19.
+   PASS mistake: int for = 3; -> line 1: "for" is a C++ word, so it can't be the name of a box. Pick another name.
+   PASS mistake: int a 5; -> line 1: Put = between a and 5.
+   PASS mistake: std::vector<int> p = {1, 2}; / int a = p[2]; -> line 2: The list has 2 things, numbered 0 to 1. There is no number 2.
+   PASS mistake: pros::delay(“5”); -> line 1: Those are fancy quotes from another app. Delete them and type plain " quotes.
+   PASS mistake: claw.move(); -> line 1: claw.move needs 1 thing in its brackets, but it has 0.
+   PASS mistake: int f(int a) { a = 1; } / void opcontrol() { f(2); } -> line 1: f promises to give back a int, but it has no return.
+   PASS mistake: leftMotors.move(20) -> line 1: Line 1 needs a semicolon ; at the end.
+   PASS mistake: int a = 3; / a.move(4); -> line 2: a is a plain int box. It can't do .move
+   PASS mistake:  ->
+   PASS 6000 randomly broken programs: no crash (1450 still ran)
+   ALL PASSED
+
+L. LESSONS against real C++ (g++), same screen words and motor orders
+   PASS 1. Make the Brain talk (start)
+   PASS 1. Make the Brain talk (answer)
+   PASS 2. One line, then the next (start)
+   PASS 2. One line, then the next (answer)
+   PASS 3. Fix the mistake (answer)
+   PASS 4. Notes to yourself (start)
+   PASS 4. Notes to yourself (answer)
+   PASS 5. A box for a number (start)
+   PASS 5. A box for a number (answer)
+   PASS 6. Change what is in the box (start)
+   PASS 6. Change what is in the box (answer)
+   PASS 7. Different kinds of boxes (start)
+   PASS 7. Different kinds of boxes (answer)
+   PASS 8. Whole number surprise (start)
+   PASS 8. Whole number surprise (answer)
+   PASS 9. A box that never changes (answer)
+   PASS 10. If this, then that (start)
+   PASS 10. If this, then that (answer)
+   PASS 11. Asking good questions (start)
+   PASS 11. Asking good questions (answer)
+   PASS 12. Do it again: for (start)
+   PASS 12. Do it again: for (answer)
+   PASS 13. Do it again: while (start)
+   PASS 13. Do it again: while (answer)
+   PASS 14. A list of numbers (start)
+   PASS 14. A list of numbers (answer)
+   PASS 15. Make your own order (start)
+   PASS 15. Make your own order (answer)
+   PASS 16. Functions that take a number (start)
+   PASS 16. Functions that take a number (answer)
+   PASS 17. Make it move (start)
+   PASS 17. Make it move (answer)
+   PASS 18. Make it turn (start)
+   PASS 18. Make it turn (answer)
+   PASS 19. The stuck side (start)
+   PASS 19. The stuck side (answer)
+   PASS 20. Drive with the sticks (start)
+   PASS 20. Drive with the sticks (answer)
+   PASS 21. Buttons and the claw (start)
+   PASS 21. Buttons and the claw (answer)
+   PASS 22. A lift that stops by itself (start)
+   PASS 22. A lift that stops by itself (answer)
+   PASS 23. The three parts of a program (start)
+   PASS 23. The three parts of a program (answer)
+   PASS 400 random math lines give the same answers as g++
+   ALL MATCH (44 lesson programs)
+
+M. LESSONS built with the real robot compiler (Arm GCC 14.2.1, PROS 4.2.3, LemLib 0.5.6)
+   PASS  62 of 64 programs compile. The other 2 are the starting codes of lessons 3 and 9,
+         which have a mistake on purpose. The compiler finds the same mistake.
+
+N. LEARN PAGE used in Chromium, offline, computer and phone size
+   PASS 32 lessons
+   PASS first run explains what is next
+   PASS Brain shows the words
+   PASS every answer wins its lesson on the page
+   PASS all 32 are ticked
+   PASS ticks and code stay after closing the page
+   PASS step 1 stops on line 1
+   PASS step 2 shows the box with 40
+   PASS step 3 shows the box with 50
+   PASS last step finishes
+   PASS the code can be changed right after a run
+   PASS a mistake names the line in red
+   PASS tapping the red line lets you fix it
+   PASS hint shows
+   PASS answer shows
+   PASS odd text is only text
+   PASS Enter after { moves in
+   PASS endless loop is caught
+   PASS every line of 9 programs has an explanation
+   PASS every word has one too
+   PASS quiz: 12 questions, each with 3 different choices
+   PASS quiz keeps score
+   PASS link back to the lab
+   PASS lab links to the lessons
+   PASS phone: nothing sticks out
+   PASS phone: robot is between Run and the task
+   PASS phone: reader fits
+   PASS no page errors
+   ALL PASSED

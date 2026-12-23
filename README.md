@@ -25,6 +25,16 @@ A learning project for a student who is new to VEX V5 robot coding. It teaches d
 
 Using this for your own team? Read the current game manual and the RECF Student-Centered Policy first, and ask your coach.
 
+## New to code?
+
+Open `learn.html`. It has 32 short lessons that need no robot:
+
+1. **Guess** what the code will do.
+2. **Run it**, one line at a time. Numbers show up in boxes, and a pretend robot moves.
+3. **Change it** to finish a small task.
+
+Lessons 1 to 16 teach C++ basics, 17 to 23 teach robot code, and 24 to 32 teach LemLib. A second part explains every line and word of the practice programs and has a quiz.
+
 ## Start here
 
 1. Press the green **Code** button, then **Download ZIP**. Unzip it.
@@ -52,6 +62,7 @@ Do this with an adult. Print [TEST-DAY.pdf](TEST-DAY.pdf) and follow it from the
 | File or folder | What it is |
 |---|---|
 | [index.html](index.html) | The lab: simulator, step-by-step guides and practice field |
+| [learn.html](learn.html) | Learn C++ and LemLib, one small step at a time |
 | [live.html](live.html) | Robot Doctor: looks for robot problems over USB |
 | [practice-bot](practice-bot) | A ready PROS project with the Robot Test inside |
 | [sample-code](sample-code) | Thirteen practice programs |

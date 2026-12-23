@@ -13,6 +13,11 @@ HE NEEDS AN ADULT FOR
   The rolling test, and the first powered test on a wide, stable stand.
   If the robot wobbles, grinds or gets hot, stop.
 
+LEARNING TO CODE
+  learn.html has 32 short lessons he can do alone. Ask him to explain one line to you after
+  each lesson. If he can say it in his own words, he knows it. The page can show an answer, so
+  a tick means "it worked", not always "he understands it".
+
 TEST DAY
   Plan about an hour. Print TEST-DAY.pdf. You read a step, he does it, and you both look at
   the Brain. Pages 1 to 5 need no motor power. Page 6 turns one motor, slowly, for one second
